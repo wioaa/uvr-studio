@@ -65,6 +65,9 @@ UVR（Ultimate Vocal Remover）效果很好，但它的官方界面是 Tkinter �
 
 到 [Releases](../../releases) 下载 `UVR Studio.zip`，解压后双击 `UVR Studio.exe`。
 
+> Releases 里还没有产物时，可以先用方式二跑源码，或者自己打一个：
+> `pip install pyinstaller && python tools/build.py --zip`（见[打包成 exe](#打包成-exe)）。
+
 - **必须整个文件夹一起用**，`_internal/` 少了任何东西都起不来。
 - 解压后约 900MB，压缩包约 325MB，体积主要来自 torch、ffmpeg、Qt。
 - 首次使用某个模型时才下载权重（`htdemucs` 约 80MB，Roformer 约 600MB），所以包体里不含模型。
