@@ -1,0 +1,10 @@
+# 统一换行：源码与文档用 LF，Windows 批处理用 CRLF
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+*.spec text eol=lf
+*.bat text eol=crlf
+*.png binary
+*.ico binary

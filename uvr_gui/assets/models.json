@@ -1,0 +1,1934 @@
+{
+ "1_HP-UVR.pth": {
+  "Name": "VR Arch Single Model v5: 1_HP-UVR",
+  "Type": "VR",
+  "Stems": [
+   "instrumental* (13.7)",
+   "vocals (7.9)"
+  ],
+  "SDR": {
+   "instrumental": 13.7,
+   "vocals": 7.9
+  }
+ },
+ "2_HP-UVR.pth": {
+  "Name": "VR Arch Single Model v5: 2_HP-UVR",
+  "Type": "VR",
+  "Stems": [
+   "instrumental* (13.5)",
+   "vocals (8.2)"
+  ],
+  "SDR": {
+   "instrumental": 13.5,
+   "vocals": 8.2
+  }
+ },
+ "3_HP-Vocal-UVR.pth": {
+  "Name": "VR Arch Single Model v5: 3_HP-Vocal-UVR",
+  "Type": "VR",
+  "Stems": [
+   "vocals* (8.2)",
+   "instrumental (14.0)"
+  ],
+  "SDR": {
+   "vocals": 8.2,
+   "instrumental": 14.0
+  }
+ },
+ "4_HP-Vocal-UVR.pth": {
+  "Name": "VR Arch Single Model v5: 4_HP-Vocal-UVR",
+  "Type": "VR",
+  "Stems": [
+   "vocals* (8.3)",
+   "instrumental (13.6)"
+  ],
+  "SDR": {
+   "vocals": 8.3,
+   "instrumental": 13.6
+  }
+ },
+ "5_HP-Karaoke-UVR.pth": {
+  "Name": "VR Arch Single Model v5: 5_HP-Karaoke-UVR",
+  "Type": "VR",
+  "Stems": [
+   "instrumental* (12.2)",
+   "vocals (5.2)"
+  ],
+  "SDR": {
+   "instrumental": 12.2,
+   "vocals": 5.2
+  }
+ },
+ "6_HP-Karaoke-UVR.pth": {
+  "Name": "VR Arch Single Model v5: 6_HP-Karaoke-UVR",
+  "Type": "VR",
+  "Stems": [
+   "instrumental* (13.0)",
+   "vocals (4.6)"
+  ],
+  "SDR": {
+   "instrumental": 13.0,
+   "vocals": 4.6
+  }
+ },
+ "7_HP2-UVR.pth": {
+  "Name": "VR Arch Single Model v5: 7_HP2-UVR",
+  "Type": "VR",
+  "Stems": [
+   "instrumental* (13.5)",
+   "vocals (8.3)"
+  ],
+  "SDR": {
+   "instrumental": 13.5,
+   "vocals": 8.3
+  }
+ },
+ "8_HP2-UVR.pth": {
+  "Name": "VR Arch Single Model v5: 8_HP2-UVR",
+  "Type": "VR",
+  "Stems": [
+   "instrumental* (13.5)",
+   "vocals (8.2)"
+  ],
+  "SDR": {
+   "instrumental": 13.5,
+   "vocals": 8.2
+  }
+ },
+ "9_HP2-UVR.pth": {
+  "Name": "VR Arch Single Model v5: 9_HP2-UVR",
+  "Type": "VR",
+  "Stems": [
+   "instrumental* (13.7)",
+   "vocals (8.0)"
+  ],
+  "SDR": {
+   "instrumental": 13.7,
+   "vocals": 8.0
+  }
+ },
+ "10_SP-UVR-2B-32000-1.pth": {
+  "Name": "VR Arch Single Model v5: 10_SP-UVR-2B-32000-1",
+  "Type": "VR",
+  "Stems": [
+   "instrumental* (13.3)",
+   "vocals (7.5)"
+  ],
+  "SDR": {
+   "instrumental": 13.3,
+   "vocals": 7.5
+  }
+ },
+ "11_SP-UVR-2B-32000-2.pth": {
+  "Name": "VR Arch Single Model v5: 11_SP-UVR-2B-32000-2",
+  "Type": "VR",
+  "Stems": [
+   "instrumental* (13.8)",
+   "vocals (7.3)"
+  ],
+  "SDR": {
+   "instrumental": 13.8,
+   "vocals": 7.3
+  }
+ },
+ "12_SP-UVR-3B-44100.pth": {
+  "Name": "VR Arch Single Model v5: 12_SP-UVR-3B-44100",
+  "Type": "VR",
+  "Stems": [
+   "instrumental* (13.1)",
+   "vocals (7.5)"
+  ],
+  "SDR": {
+   "instrumental": 13.1,
+   "vocals": 7.5
+  }
+ },
+ "13_SP-UVR-4B-44100-1.pth": {
+  "Name": "VR Arch Single Model v5: 13_SP-UVR-4B-44100-1",
+  "Type": "VR",
+  "Stems": [
+   "instrumental* (13.3)",
+   "vocals (7.8)"
+  ],
+  "SDR": {
+   "instrumental": 13.3,
+   "vocals": 7.8
+  }
+ },
+ "14_SP-UVR-4B-44100-2.pth": {
+  "Name": "VR Arch Single Model v5: 14_SP-UVR-4B-44100-2",
+  "Type": "VR",
+  "Stems": [
+   "instrumental* (13.5)",
+   "vocals (8.0)"
+  ],
+  "SDR": {
+   "instrumental": 13.5,
+   "vocals": 8.0
+  }
+ },
+ "15_SP-UVR-MID-44100-1.pth": {
+  "Name": "VR Arch Single Model v5: 15_SP-UVR-MID-44100-1",
+  "Type": "VR",
+  "Stems": [
+   "instrumental* (13.1)",
+   "vocals (7.5)"
+  ],
+  "SDR": {
+   "instrumental": 13.1,
+   "vocals": 7.5
+  }
+ },
+ "16_SP-UVR-MID-44100-2.pth": {
+  "Name": "VR Arch Single Model v5: 16_SP-UVR-MID-44100-2",
+  "Type": "VR",
+  "Stems": [
+   "instrumental* (13.3)",
+   "vocals (7.4)"
+  ],
+  "SDR": {
+   "instrumental": 13.3,
+   "vocals": 7.4
+  }
+ },
+ "17_HP-Wind_Inst-UVR.pth": {
+  "Name": "VR Arch Single Model v5: 17_HP-Wind_Inst-UVR",
+  "Type": "VR",
+  "Stems": [
+   "no woodwinds*",
+   "woodwinds"
+  ],
+  "SDR": {
+   "no woodwinds": null,
+   "woodwinds": null
+  }
+ },
+ "UVR-De-Echo-Aggressive.pth": {
+  "Name": "VR Arch Single Model v5: UVR-De-Echo-Aggressive by FoxJoy",
+  "Type": "VR",
+  "Stems": [
+   "no echo*",
+   "echo"
+  ],
+  "SDR": {
+   "no echo": null,
+   "echo": null
+  }
+ },
+ "UVR-De-Echo-Normal.pth": {
+  "Name": "VR Arch Single Model v5: UVR-De-Echo-Normal by FoxJoy",
+  "Type": "VR",
+  "Stems": [
+   "no echo*",
+   "echo"
+  ],
+  "SDR": {
+   "no echo": null,
+   "echo": null
+  }
+ },
+ "UVR-DeEcho-DeReverb.pth": {
+  "Name": "VR Arch Single Model v5: UVR-DeEcho-DeReverb by FoxJoy",
+  "Type": "VR",
+  "Stems": [
+   "no reverb*",
+   "reverb"
+  ],
+  "SDR": {
+   "no reverb": null,
+   "reverb": null
+  }
+ },
+ "UVR-DeNoise-Lite.pth": {
+  "Name": "VR Arch Single Model v5: UVR-DeNoise-Lite by FoxJoy",
+  "Type": "VR",
+  "Stems": [
+   "noise*",
+   "no noise"
+  ],
+  "SDR": {
+   "noise": null,
+   "no noise": null
+  }
+ },
+ "UVR-DeNoise.pth": {
+  "Name": "VR Arch Single Model v5: UVR-DeNoise by FoxJoy",
+  "Type": "VR",
+  "Stems": [
+   "noise*",
+   "no noise"
+  ],
+  "SDR": {
+   "noise": null,
+   "no noise": null
+  }
+ },
+ "UVR-BVE-4B_SN-44100-1.pth": {
+  "Name": "VR Arch Single Model v5: UVR-BVE-4B_SN-44100-1",
+  "Type": "VR",
+  "Stems": [
+   "vocals* (0.0)",
+   "instrumental (7.7)"
+  ],
+  "SDR": {
+   "vocals": 0.0,
+   "instrumental": 7.7
+  }
+ },
+ "MGM_HIGHEND_v4.pth": {
+  "Name": "VR Arch Single Model v4: MGM_HIGHEND_v4",
+  "Type": "VR",
+  "Stems": [
+   "instrumental* (12.3)",
+   "vocals (6.9)"
+  ],
+  "SDR": {
+   "instrumental": 12.3,
+   "vocals": 6.9
+  }
+ },
+ "MGM_LOWEND_A_v4.pth": {
+  "Name": "VR Arch Single Model v4: MGM_LOWEND_A_v4",
+  "Type": "VR",
+  "Stems": [
+   "instrumental* (13.0)",
+   "vocals (7.0)"
+  ],
+  "SDR": {
+   "instrumental": 13.0,
+   "vocals": 7.0
+  }
+ },
+ "MGM_LOWEND_B_v4.pth": {
+  "Name": "VR Arch Single Model v4: MGM_LOWEND_B_v4",
+  "Type": "VR",
+  "Stems": [
+   "instrumental* (13.1)",
+   "vocals (7.5)"
+  ],
+  "SDR": {
+   "instrumental": 13.1,
+   "vocals": 7.5
+  }
+ },
+ "MGM_MAIN_v4.pth": {
+  "Name": "VR Arch Single Model v4: MGM_MAIN_v4",
+  "Type": "VR",
+  "Stems": [
+   "instrumental* (12.4)",
+   "vocals (6.2)"
+  ],
+  "SDR": {
+   "instrumental": 12.4,
+   "vocals": 6.2
+  }
+ },
+ "UVR-De-Reverb-aufr33-jarredou.pth": {
+  "Name": "VR Arch Single Model v4: UVR-De-Reverb by aufr33-jarredou",
+  "Type": "VR",
+  "Stems": [
+   "dry*",
+   "no dry"
+  ],
+  "SDR": {
+   "dry": null,
+   "no dry": null
+  }
+ },
+ "UVR-BVE-4B_SN-44100-2.pth": {
+  "Name": "VR Arch Single Model v5: UVR-BVE-4B_SN-44100-2",
+  "Type": "VR",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "UVR-MDX-NET-Inst_HQ_1.onnx": {
+  "Name": "MDX-Net Model: UVR-MDX-NET Inst HQ 1",
+  "Type": "MDX",
+  "Stems": [
+   "instrumental* (15.4)",
+   "vocals (8.8)"
+  ],
+  "SDR": {
+   "instrumental": 15.4,
+   "vocals": 8.8
+  }
+ },
+ "UVR-MDX-NET-Inst_HQ_2.onnx": {
+  "Name": "MDX-Net Model: UVR-MDX-NET Inst HQ 2",
+  "Type": "MDX",
+  "Stems": [
+   "instrumental* (15.3)",
+   "vocals (8.8)"
+  ],
+  "SDR": {
+   "instrumental": 15.3,
+   "vocals": 8.8
+  }
+ },
+ "UVR-MDX-NET-Inst_HQ_3.onnx": {
+  "Name": "MDX-Net Model: UVR-MDX-NET Inst HQ 3",
+  "Type": "MDX",
+  "Stems": [
+   "instrumental* (15.4)",
+   "vocals (8.8)"
+  ],
+  "SDR": {
+   "instrumental": 15.4,
+   "vocals": 8.8
+  }
+ },
+ "UVR-MDX-NET-Inst_HQ_4.onnx": {
+  "Name": "MDX-Net Model: UVR-MDX-NET Inst HQ 4",
+  "Type": "MDX",
+  "Stems": [
+   "instrumental* (15.5)",
+   "vocals (8.8)"
+  ],
+  "SDR": {
+   "instrumental": 15.5,
+   "vocals": 8.8
+  }
+ },
+ "UVR-MDX-NET-Inst_HQ_5.onnx": {
+  "Name": "MDX-Net Model: UVR-MDX-NET Inst HQ 5",
+  "Type": "MDX",
+  "Stems": [
+   "instrumental* (15.3)",
+   "vocals (8.7)"
+  ],
+  "SDR": {
+   "instrumental": 15.3,
+   "vocals": 8.7
+  }
+ },
+ "UVR_MDXNET_Main.onnx": {
+  "Name": "MDX-Net Model: UVR-MDX-NET Main",
+  "Type": "MDX",
+  "Stems": [
+   "vocals* (10.2)",
+   "instrumental (15.4)"
+  ],
+  "SDR": {
+   "vocals": 10.2,
+   "instrumental": 15.4
+  }
+ },
+ "UVR-MDX-NET-Inst_Main.onnx": {
+  "Name": "MDX-Net Model: UVR-MDX-NET Inst Main",
+  "Type": "MDX",
+  "Stems": [
+   "instrumental* (15.1)",
+   "vocals (8.5)"
+  ],
+  "SDR": {
+   "instrumental": 15.1,
+   "vocals": 8.5
+  }
+ },
+ "UVR_MDXNET_1_9703.onnx": {
+  "Name": "MDX-Net Model: UVR-MDX-NET 1",
+  "Type": "MDX",
+  "Stems": [
+   "vocals* (9.6)",
+   "instrumental (15.0)"
+  ],
+  "SDR": {
+   "vocals": 9.6,
+   "instrumental": 15.0
+  }
+ },
+ "UVR_MDXNET_2_9682.onnx": {
+  "Name": "MDX-Net Model: UVR-MDX-NET 2",
+  "Type": "MDX",
+  "Stems": [
+   "vocals* (9.4)",
+   "instrumental (15.0)"
+  ],
+  "SDR": {
+   "vocals": 9.4,
+   "instrumental": 15.0
+  }
+ },
+ "UVR_MDXNET_3_9662.onnx": {
+  "Name": "MDX-Net Model: UVR-MDX-NET 3",
+  "Type": "MDX",
+  "Stems": [
+   "vocals* (9.7)",
+   "instrumental (15.0)"
+  ],
+  "SDR": {
+   "vocals": 9.7,
+   "instrumental": 15.0
+  }
+ },
+ "UVR-MDX-NET-Inst_1.onnx": {
+  "Name": "MDX-Net Model: UVR-MDX-NET Inst 1",
+  "Type": "MDX",
+  "Stems": [
+   "instrumental* (15.2)",
+   "vocals (9.2)"
+  ],
+  "SDR": {
+   "instrumental": 15.2,
+   "vocals": 9.2
+  }
+ },
+ "UVR-MDX-NET-Inst_2.onnx": {
+  "Name": "MDX-Net Model: UVR-MDX-NET Inst 2",
+  "Type": "MDX",
+  "Stems": [
+   "instrumental* (15.3)",
+   "vocals (9.2)"
+  ],
+  "SDR": {
+   "instrumental": 15.3,
+   "vocals": 9.2
+  }
+ },
+ "UVR-MDX-NET-Inst_3.onnx": {
+  "Name": "MDX-Net Model: UVR-MDX-NET Inst 3",
+  "Type": "MDX",
+  "Stems": [
+   "instrumental* (15.3)",
+   "vocals (9.2)"
+  ],
+  "SDR": {
+   "instrumental": 15.3,
+   "vocals": 9.2
+  }
+ },
+ "UVR_MDXNET_KARA.onnx": {
+  "Name": "MDX-Net Model: UVR-MDX-NET Karaoke",
+  "Type": "MDX",
+  "Stems": [
+   "vocals* (5.6)",
+   "instrumental (14.1)"
+  ],
+  "SDR": {
+   "vocals": 5.6,
+   "instrumental": 14.1
+  }
+ },
+ "UVR_MDXNET_KARA_2.onnx": {
+  "Name": "MDX-Net Model: UVR-MDX-NET Karaoke 2",
+  "Type": "MDX",
+  "Stems": [
+   "instrumental* (14.8)",
+   "vocals (5.4)"
+  ],
+  "SDR": {
+   "instrumental": 14.8,
+   "vocals": 5.4
+  }
+ },
+ "UVR_MDXNET_9482.onnx": {
+  "Name": "MDX-Net Model: UVR_MDXNET_9482",
+  "Type": "MDX",
+  "Stems": [
+   "vocals* (9.3)",
+   "instrumental (14.9)"
+  ],
+  "SDR": {
+   "vocals": 9.3,
+   "instrumental": 14.9
+  }
+ },
+ "UVR-MDX-NET-Voc_FT.onnx": {
+  "Name": "MDX-Net Model: UVR-MDX-NET Voc FT",
+  "Type": "MDX",
+  "Stems": [
+   "vocals* (10.2)",
+   "instrumental (15.4)"
+  ],
+  "SDR": {
+   "vocals": 10.2,
+   "instrumental": 15.4
+  }
+ },
+ "Kim_Vocal_1.onnx": {
+  "Name": "MDX-Net Model: Kim Vocal 1",
+  "Type": "MDX",
+  "Stems": [
+   "vocals* (10.1)",
+   "instrumental (15.5)"
+  ],
+  "SDR": {
+   "vocals": 10.1,
+   "instrumental": 15.5
+  }
+ },
+ "Kim_Vocal_2.onnx": {
+  "Name": "MDX-Net Model: Kim Vocal 2",
+  "Type": "MDX",
+  "Stems": [
+   "vocals* (10.2)",
+   "instrumental (15.4)"
+  ],
+  "SDR": {
+   "vocals": 10.2,
+   "instrumental": 15.4
+  }
+ },
+ "Kim_Inst.onnx": {
+  "Name": "MDX-Net Model: Kim Inst",
+  "Type": "MDX",
+  "Stems": [
+   "instrumental* (15.5)",
+   "vocals (9.1)"
+  ],
+  "SDR": {
+   "instrumental": 15.5,
+   "vocals": 9.1
+  }
+ },
+ "Reverb_HQ_By_FoxJoy.onnx": {
+  "Name": "MDX-Net Model: Reverb HQ By FoxJoy",
+  "Type": "MDX",
+  "Stems": [
+   "reverb*",
+   "no reverb"
+  ],
+  "SDR": {
+   "reverb": null,
+   "no reverb": null
+  }
+ },
+ "UVR-MDX-NET_Crowd_HQ_1.onnx": {
+  "Name": "MDX-Net Model: UVR-MDX-NET Crowd HQ 1 By Aufr33",
+  "Type": "MDX",
+  "Stems": [
+   "no crowd*",
+   "crowd"
+  ],
+  "SDR": {
+   "no crowd": null,
+   "crowd": null
+  }
+ },
+ "kuielab_a_vocals.onnx": {
+  "Name": "MDX-Net Model: kuielab_a_vocals",
+  "Type": "MDX",
+  "Stems": [
+   "vocals* (9.6)",
+   "instrumental (15.3)"
+  ],
+  "SDR": {
+   "vocals": 9.6,
+   "instrumental": 15.3
+  }
+ },
+ "kuielab_a_other.onnx": {
+  "Name": "MDX-Net Model: kuielab_a_other",
+  "Type": "MDX",
+  "Stems": [
+   "other*",
+   "no other"
+  ],
+  "SDR": {
+   "other": null,
+   "no other": null
+  }
+ },
+ "kuielab_a_bass.onnx": {
+  "Name": "MDX-Net Model: kuielab_a_bass",
+  "Type": "MDX",
+  "Stems": [
+   "bass* (10.4)",
+   "no bass"
+  ],
+  "SDR": {
+   "bass": 10.4,
+   "no bass": null
+  }
+ },
+ "kuielab_a_drums.onnx": {
+  "Name": "MDX-Net Model: kuielab_a_drums",
+  "Type": "MDX",
+  "Stems": [
+   "drums* (7.0)",
+   "no drums"
+  ],
+  "SDR": {
+   "drums": 7.0,
+   "no drums": null
+  }
+ },
+ "kuielab_b_vocals.onnx": {
+  "Name": "MDX-Net Model: kuielab_b_vocals",
+  "Type": "MDX",
+  "Stems": [
+   "vocals* (9.0)",
+   "instrumental (15.1)"
+  ],
+  "SDR": {
+   "vocals": 9.0,
+   "instrumental": 15.1
+  }
+ },
+ "kuielab_b_other.onnx": {
+  "Name": "MDX-Net Model: kuielab_b_other",
+  "Type": "MDX",
+  "Stems": [
+   "other*",
+   "no other"
+  ],
+  "SDR": {
+   "other": null,
+   "no other": null
+  }
+ },
+ "kuielab_b_bass.onnx": {
+  "Name": "MDX-Net Model: kuielab_b_bass",
+  "Type": "MDX",
+  "Stems": [
+   "bass* (9.9)",
+   "no bass"
+  ],
+  "SDR": {
+   "bass": 9.9,
+   "no bass": null
+  }
+ },
+ "kuielab_b_drums.onnx": {
+  "Name": "MDX-Net Model: kuielab_b_drums",
+  "Type": "MDX",
+  "Stems": [
+   "drums* (7.1)",
+   "no drums"
+  ],
+  "SDR": {
+   "drums": 7.1,
+   "no drums": null
+  }
+ },
+ "UVR-MDX-NET_Main_340.onnx": {
+  "Name": "MDX-Net Model VIP: UVR-MDX-NET_Main_340",
+  "Type": "MDX",
+  "Stems": [
+   "vocals* (10.2)",
+   "instrumental (15.4)"
+  ],
+  "SDR": {
+   "vocals": 10.2,
+   "instrumental": 15.4
+  }
+ },
+ "UVR-MDX-NET_Main_390.onnx": {
+  "Name": "MDX-Net Model VIP: UVR-MDX-NET_Main_390",
+  "Type": "MDX",
+  "Stems": [
+   "vocals* (4.5)",
+   "instrumental (8.8)"
+  ],
+  "SDR": {
+   "vocals": 4.5,
+   "instrumental": 8.8
+  }
+ },
+ "UVR-MDX-NET_Main_406.onnx": {
+  "Name": "MDX-Net Model VIP: UVR-MDX-NET_Main_406",
+  "Type": "MDX",
+  "Stems": [
+   "vocals* (10.4)",
+   "instrumental (15.3)"
+  ],
+  "SDR": {
+   "vocals": 10.4,
+   "instrumental": 15.3
+  }
+ },
+ "UVR-MDX-NET_Main_427.onnx": {
+  "Name": "MDX-Net Model VIP: UVR-MDX-NET_Main_427",
+  "Type": "MDX",
+  "Stems": [
+   "vocals* (10.2)",
+   "instrumental (15.5)"
+  ],
+  "SDR": {
+   "vocals": 10.2,
+   "instrumental": 15.5
+  }
+ },
+ "UVR-MDX-NET_Main_438.onnx": {
+  "Name": "MDX-Net Model VIP: UVR-MDX-NET_Main_438",
+  "Type": "MDX",
+  "Stems": [
+   "vocals* (10.1)",
+   "instrumental (15.3)"
+  ],
+  "SDR": {
+   "vocals": 10.1,
+   "instrumental": 15.3
+  }
+ },
+ "UVR-MDX-NET_Inst_82_beta.onnx": {
+  "Name": "MDX-Net Model VIP: UVR-MDX-NET_Inst_82_beta",
+  "Type": "MDX",
+  "Stems": [
+   "instrumental* (14.3)",
+   "vocals (8.2)"
+  ],
+  "SDR": {
+   "instrumental": 14.3,
+   "vocals": 8.2
+  }
+ },
+ "UVR-MDX-NET_Inst_90_beta.onnx": {
+  "Name": "MDX-Net Model VIP: UVR-MDX-NET_Inst_90_beta",
+  "Type": "MDX",
+  "Stems": [
+   "instrumental* (13.9)",
+   "vocals (8.1)"
+  ],
+  "SDR": {
+   "instrumental": 13.9,
+   "vocals": 8.1
+  }
+ },
+ "UVR-MDX-NET_Inst_187_beta.onnx": {
+  "Name": "MDX-Net Model VIP: UVR-MDX-NET_Inst_187_beta",
+  "Type": "MDX",
+  "Stems": [
+   "instrumental* (14.3)",
+   "vocals (8.5)"
+  ],
+  "SDR": {
+   "instrumental": 14.3,
+   "vocals": 8.5
+  }
+ },
+ "UVR-MDX-NET-Inst_full_292.onnx": {
+  "Name": "MDX-Net Model VIP: UVR-MDX-NET-Inst_full_292",
+  "Type": "MDX",
+  "Stems": [
+   "instrumental* (15.1)",
+   "vocals (8.5)"
+  ],
+  "SDR": {
+   "instrumental": 15.1,
+   "vocals": 8.5
+  }
+ },
+ "htdemucs_ft.yaml": {
+  "Name": "Demucs v4: htdemucs_ft",
+  "Type": "Demucs",
+  "Stems": [
+   "vocals (10.8)",
+   "drums (10.0)",
+   "bass (12.0)",
+   "other"
+  ],
+  "SDR": {
+   "vocals": 10.8,
+   "drums": 10.0,
+   "bass": 12.0,
+   "other": null
+  }
+ },
+ "htdemucs.yaml": {
+  "Name": "Demucs v4: htdemucs",
+  "Type": "Demucs",
+  "Stems": [
+   "vocals (9.9)",
+   "drums (9.4)",
+   "bass (11.6)",
+   "other"
+  ],
+  "SDR": {
+   "vocals": 9.9,
+   "drums": 9.4,
+   "bass": 11.6,
+   "other": null
+  }
+ },
+ "hdemucs_mmi.yaml": {
+  "Name": "Demucs v4: hdemucs_mmi",
+  "Type": "Demucs",
+  "Stems": [
+   "vocals (10.2)",
+   "drums (9.6)",
+   "bass (12.2)",
+   "other"
+  ],
+  "SDR": {
+   "vocals": 10.2,
+   "drums": 9.6,
+   "bass": 12.2,
+   "other": null
+  }
+ },
+ "htdemucs_6s.yaml": {
+  "Name": "Demucs v4: htdemucs_6s",
+  "Type": "Demucs",
+  "Stems": [
+   "vocals (9.6)",
+   "drums (8.5)",
+   "bass (10.1)",
+   "guitar",
+   "piano",
+   "other"
+  ],
+  "SDR": {
+   "vocals": 9.6,
+   "drums": 8.5,
+   "bass": 10.1,
+   "guitar": null,
+   "piano": null,
+   "other": null
+  }
+ },
+ "MDX23C-8KFFT-InstVoc_HQ.ckpt": {
+  "Name": "MDX23C Model: MDX23C-InstVoc HQ",
+  "Type": "MDXC",
+  "Stems": [
+   "vocals (10.6)",
+   "instrumental (15.8)"
+  ],
+  "SDR": {
+   "vocals": 10.6,
+   "instrumental": 15.8
+  }
+ },
+ "MDX23C_D1581.ckpt": {
+  "Name": "MDX23C Model VIP: MDX23C_D1581",
+  "Type": "MDXC",
+  "Stems": [
+   "vocals (10.0)",
+   "instrumental (15.5)"
+  ],
+  "SDR": {
+   "vocals": 10.0,
+   "instrumental": 15.5
+  }
+ },
+ "MDX23C-8KFFT-InstVoc_HQ_2.ckpt": {
+  "Name": "MDX23C Model VIP: MDX23C-InstVoc HQ 2",
+  "Type": "MDXC",
+  "Stems": [
+   "vocals (10.5)",
+   "instrumental (15.9)"
+  ],
+  "SDR": {
+   "vocals": 10.5,
+   "instrumental": 15.9
+  }
+ },
+ "model_bs_roformer_ep_317_sdr_12.9755.ckpt": {
+  "Name": "Roformer Model: BS-Roformer-Viperx-1297",
+  "Type": "MDXC",
+  "Stems": [
+   "vocals* (11.8)",
+   "instrumental (16.5)"
+  ],
+  "SDR": {
+   "vocals": 11.8,
+   "instrumental": 16.5
+  }
+ },
+ "model_bs_roformer_ep_368_sdr_12.9628.ckpt": {
+  "Name": "Roformer Model: BS-Roformer-Viperx-1296",
+  "Type": "MDXC",
+  "Stems": [
+   "vocals* (12.1)",
+   "instrumental (16.3)"
+  ],
+  "SDR": {
+   "vocals": 12.1,
+   "instrumental": 16.3
+  }
+ },
+ "model_bs_roformer_ep_937_sdr_10.5309.ckpt": {
+  "Name": "Roformer Model: BS-Roformer-Viperx-1053",
+  "Type": "MDXC",
+  "Stems": [
+   "no drum-bass*",
+   "drum-bass"
+  ],
+  "SDR": {
+   "no drum-bass": null,
+   "drum-bass": null
+  }
+ },
+ "model_mel_band_roformer_ep_3005_sdr_11.4360.ckpt": {
+  "Name": "Roformer Model: Mel-Roformer-Viperx-1143",
+  "Type": "MDXC",
+  "Stems": [
+   "vocals* (10.5)",
+   "instrumental (15.1)"
+  ],
+  "SDR": {
+   "vocals": 10.5,
+   "instrumental": 15.1
+  }
+ },
+ "melband_roformer_inst_v1.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer Kim | Inst V1 by Unwa",
+  "Type": "MDXC",
+  "Stems": [
+   "instrumental* (15.9)",
+   "vocals (9.8)"
+  ],
+  "SDR": {
+   "instrumental": 15.9,
+   "vocals": 9.8
+  }
+ },
+ "melband_roformer_inst_v2.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer Kim | Inst V2 by Unwa",
+  "Type": "MDXC",
+  "Stems": [
+   "instrumental* (16.1)",
+   "vocals (10.3)"
+  ],
+  "SDR": {
+   "instrumental": 16.1,
+   "vocals": 10.3
+  }
+ },
+ "melband_roformer_instvoc_duality_v1.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer Kim | InstVoc Duality V1 by Unwa",
+  "Type": "MDXC",
+  "Stems": [
+   "vocals (11.0)",
+   "instrumental (16.1)"
+  ],
+  "SDR": {
+   "vocals": 11.0,
+   "instrumental": 16.1
+  }
+ },
+ "melband_roformer_instvox_duality_v2.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer Kim | InstVoc Duality V2 by Unwa",
+  "Type": "MDXC",
+  "Stems": [
+   "vocals (11.0)",
+   "instrumental (16.1)"
+  ],
+  "SDR": {
+   "vocals": 11.0,
+   "instrumental": 16.1
+  }
+ },
+ "MDX23C-De-Reverb-aufr33-jarredou.ckpt": {
+  "Name": "MDX23C Model: MDX23C De-Reverb by aufr33-jarredou",
+  "Type": "MDXC",
+  "Stems": [
+   "dry",
+   "no dry"
+  ],
+  "SDR": {
+   "dry": null,
+   "no dry": null
+  }
+ },
+ "MDX23C-DrumSep-aufr33-jarredou.ckpt": {
+  "Name": "MDX23C Model: MDX23C DrumSep by aufr33-jarredou",
+  "Type": "MDXC",
+  "Stems": [
+   "kick",
+   "snare",
+   "toms",
+   "hh",
+   "ride",
+   "crash"
+  ],
+  "SDR": {
+   "kick": null,
+   "snare": null,
+   "toms": null,
+   "hh": null,
+   "ride": null,
+   "crash": null
+  }
+ },
+ "mel_band_roformer_karaoke_aufr33_viperx_sdr_10.1956.ckpt": {
+  "Name": "Roformer Model: Mel-Roformer-Karaoke-Aufr33-Viperx",
+  "Type": "MDXC",
+  "Stems": [
+   "vocals* (8.4)",
+   "instrumental (14.7)"
+  ],
+  "SDR": {
+   "vocals": 8.4,
+   "instrumental": 14.7
+  }
+ },
+ "mel_band_roformer_karaoke_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Karaoke by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_karaoke_gabox_v2.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Karaoke V2 by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_karaoke_becruily.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Karaoke by becruily",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "bs_roformer_karaoke_frazer_becruily.ckpt": {
+  "Name": "Roformer Model: BS Roformer | Karaoke by frazer-becruily",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "bs_roformer_karaoke_anvuew.ckpt": {
+  "Name": "Roformer Model: BS Roformer | Karaoke by anvuew",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "denoise_mel_band_roformer_aufr33_sdr_27.9959.ckpt": {
+  "Name": "Roformer Model: Mel-Roformer-Denoise-Aufr33",
+  "Type": "MDXC",
+  "Stems": [
+   "dry*",
+   "other"
+  ],
+  "SDR": {
+   "dry": null,
+   "other": null
+  }
+ },
+ "denoise_mel_band_roformer_aufr33_aggr_sdr_27.9768.ckpt": {
+  "Name": "Roformer Model: Mel-Roformer-Denoise-Aufr33-Aggr",
+  "Type": "MDXC",
+  "Stems": [
+   "dry*",
+   "other"
+  ],
+  "SDR": {
+   "dry": null,
+   "other": null
+  }
+ },
+ "mel_band_roformer_denoise_debleed_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Denoise-Debleed by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_crowd_aufr33_viperx_sdr_8.7144.ckpt": {
+  "Name": "Roformer Model: Mel-Roformer-Crowd-Aufr33-Viperx",
+  "Type": "MDXC",
+  "Stems": [
+   "crowd*",
+   "other"
+  ],
+  "SDR": {
+   "crowd": null,
+   "other": null
+  }
+ },
+ "deverb_bs_roformer_8_384dim_10depth.ckpt": {
+  "Name": "Roformer Model: BS-Roformer-De-Reverb",
+  "Type": "MDXC",
+  "Stems": [
+   "noreverb*",
+   "reverb"
+  ],
+  "SDR": {
+   "noreverb": null,
+   "reverb": null
+  }
+ },
+ "vocals_mel_band_roformer.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Vocals by Kimberley Jensen",
+  "Type": "MDXC",
+  "Stems": [
+   "vocals* (12.6)",
+   "other"
+  ],
+  "SDR": {
+   "vocals": 12.6,
+   "other": null
+  }
+ },
+ "mel_band_roformer_kim_ft_unwa.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer Kim | FT by unwa",
+  "Type": "MDXC",
+  "Stems": [
+   "vocals* (12.4)",
+   "other"
+  ],
+  "SDR": {
+   "vocals": 12.4,
+   "other": null
+  }
+ },
+ "mel_band_roformer_kim_ft2_unwa.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer Kim | FT 2 by unwa",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_kim_ft2_bleedless_unwa.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer Kim | FT 2 Bleedless by unwa",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_kim_ft3_unwa.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer Kim | FT 3 by unwa",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "melband_roformer_inst_v1_plus.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer Kim | Inst V1 Plus by Unwa",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "melband_roformer_inst_v1e.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer Kim | Inst V1 (E) by Unwa",
+  "Type": "MDXC",
+  "Stems": [
+   "instrumental* (15.8)",
+   "vocals (9.6)"
+  ],
+  "SDR": {
+   "instrumental": 15.8,
+   "vocals": 9.6
+  }
+ },
+ "melband_roformer_inst_v1e_plus.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer Kim | Inst V1 (E) Plus by Unwa",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "bs_roformer_vocals_revive_unwa.ckpt": {
+  "Name": "Roformer Model: BS Roformer | Vocals Revive by Unwa",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "bs_roformer_vocals_revive_v2_unwa.ckpt": {
+  "Name": "Roformer Model: BS Roformer | Vocals Revive V2 by Unwa",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "bs_roformer_vocals_revive_v3e_unwa.ckpt": {
+  "Name": "Roformer Model: BS Roformer | Vocals Revive V3e by Unwa",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_vocals_becruily.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Vocals by becruily",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_instrumental_becruily.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Instrumental by becruily",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_vocal_fullness_aname.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Vocals Fullness by Aname",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "bs_roformer_vocals_gabox.ckpt": {
+  "Name": "Roformer Model: BS Roformer | Vocals by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_vocals_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Vocals by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_vocals_v2_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Vocals V2 by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_vocals_fv1_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Vocals FV1 by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_vocals_fv2_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Vocals FV2 by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_vocals_fv3_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Vocals FV3 by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_vocals_fv4_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Vocals FV4 by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_vocals_fv5_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Vocals FV5 by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_vocals_fv6_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Vocals FV6 by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_vocals_fv7b_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Vocals FV7b by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_instrumental_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Instrumental by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_instrumental_2_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Instrumental 2 by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_instrumental_3_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Instrumental 3 by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_instrumental_bleedless_v1_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Instrumental Bleedless V1 by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_instrumental_bleedless_v2_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Instrumental Bleedless V2 by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_instrumental_bleedless_v3_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Instrumental Bleedless V3 by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_instrumental_fullness_v1_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Instrumental Fullness V1 by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_instrumental_fullness_v2_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Instrumental Fullness V2 by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_instrumental_fullness_v3_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Instrumental Fullness V3 by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_instrumental_fullness_v4_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Instrumental Fullness V4 by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_instrumental_fullness_noise_v4_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Instrumental Fullness Noisy V4 by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_instrumental_instv5_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | INSTV5 by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_instrumental_instv5n_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | INSTV5N by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_instrumental_instv6_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | INSTV6 by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_instrumental_instv6n_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | INSTV6N by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_instrumental_instv7_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | INSTV7 by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_instrumental_instv7n_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | INSTV7N by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_instrumental_instv8_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | INSTV8 by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_instrumental_instv8n_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | INSTV8N by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_instrumental_fv7z_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Instrumental FV7z by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_instrumental_fv8_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Instrumental FV8 by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_instrumental_fv8b_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Instrumental FV8b by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "mel_band_roformer_instrumental_fvx_gabox.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Instrumental FVX by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "dereverb_mel_band_roformer_anvuew_sdr_19.1729.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | De-Reverb by anvuew",
+  "Type": "MDXC",
+  "Stems": [
+   "noreverb*",
+   "reverb"
+  ],
+  "SDR": {
+   "noreverb": null,
+   "reverb": null
+  }
+ },
+ "dereverb_mel_band_roformer_less_aggressive_anvuew_sdr_18.8050.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | De-Reverb Less Aggressive by anvuew",
+  "Type": "MDXC",
+  "Stems": [
+   "noreverb*",
+   "reverb"
+  ],
+  "SDR": {
+   "noreverb": null,
+   "reverb": null
+  }
+ },
+ "dereverb_mel_band_roformer_mono_anvuew.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | De-Reverb Mono by anvuew",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "dereverb_big_mbr_ep_362.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | De-Reverb Big by Sucial",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "dereverb_super_big_mbr_ep_346.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | De-Reverb Super Big by Sucial",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "dereverb-echo_mel_band_roformer_sdr_10.0169.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | De-Reverb-Echo by Sucial",
+  "Type": "MDXC",
+  "Stems": [
+   "dry",
+   "no dry"
+  ],
+  "SDR": {
+   "dry": null,
+   "no dry": null
+  }
+ },
+ "dereverb-echo_mel_band_roformer_sdr_13.4843_v2.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | De-Reverb-Echo V2 by Sucial",
+  "Type": "MDXC",
+  "Stems": [
+   "dry*",
+   "no dry"
+  ],
+  "SDR": {
+   "dry": null,
+   "no dry": null
+  }
+ },
+ "dereverb_echo_mbr_fused.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | De-Reverb-Echo Fused by Sucial",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "MelBandRoformerSYHFT.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer Kim | SYHFT by SYH99999",
+  "Type": "MDXC",
+  "Stems": [
+   "vocals* (8.0)",
+   "other"
+  ],
+  "SDR": {
+   "vocals": 8.0,
+   "other": null
+  }
+ },
+ "MelBandRoformerSYHFTV2.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer Kim | SYHFT V2 by SYH99999",
+  "Type": "MDXC",
+  "Stems": [
+   "vocals* (8.6)",
+   "other"
+  ],
+  "SDR": {
+   "vocals": 8.6,
+   "other": null
+  }
+ },
+ "MelBandRoformerSYHFTV2.5.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer Kim | SYHFT V2.5 by SYH99999",
+  "Type": "MDXC",
+  "Stems": [
+   "vocals* (8.5)",
+   "other"
+  ],
+  "SDR": {
+   "vocals": 8.5,
+   "other": null
+  }
+ },
+ "MelBandRoformerSYHFTV3Epsilon.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer Kim | SYHFT V3 by SYH99999",
+  "Type": "MDXC",
+  "Stems": [
+   "vocals* (9.5)",
+   "other"
+  ],
+  "SDR": {
+   "vocals": 9.5,
+   "other": null
+  }
+ },
+ "MelBandRoformerBigSYHFTV1.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer Kim | Big SYHFT V1 by SYH99999",
+  "Type": "MDXC",
+  "Stems": [
+   "vocals* (12.3)",
+   "other"
+  ],
+  "SDR": {
+   "vocals": 12.3,
+   "other": null
+  }
+ },
+ "melband_roformer_big_beta4.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer Kim | Big Beta 4 FT by unwa",
+  "Type": "MDXC",
+  "Stems": [
+   "vocals* (12.5)",
+   "other"
+  ],
+  "SDR": {
+   "vocals": 12.5,
+   "other": null
+  }
+ },
+ "melband_roformer_big_beta5e.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer Kim | Big Beta 5e FT by unwa",
+  "Type": "MDXC",
+  "Stems": [
+   "vocals* (12.4)",
+   "other"
+  ],
+  "SDR": {
+   "vocals": 12.4,
+   "other": null
+  }
+ },
+ "melband_roformer_big_beta6.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Big Beta 6 by unwa",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "melband_roformer_big_beta6x.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Big Beta 6X by unwa",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "model_chorus_bs_roformer_ep_267_sdr_24.1275.ckpt": {
+  "Name": "Roformer Model: BS Roformer | Chorus Male-Female by Sucial",
+  "Type": "MDXC",
+  "Stems": [
+   "male",
+   "female"
+  ],
+  "SDR": {
+   "male": null,
+   "female": null
+  }
+ },
+ "bs_roformer_male_female_by_aufr33_sdr_7.2889.ckpt": {
+  "Name": "Roformer Model: BS Roformer | Male-Female by aufr33",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "aspiration_mel_band_roformer_sdr_18.9845.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Aspiration by Sucial",
+  "Type": "MDXC",
+  "Stems": [
+   "aspiration",
+   "other"
+  ],
+  "SDR": {
+   "aspiration": null,
+   "other": null
+  }
+ },
+ "aspiration_mel_band_roformer_less_aggr_sdr_18.1201.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Aspiration Less Aggressive by Sucial",
+  "Type": "MDXC",
+  "Stems": [
+   "aspiration",
+   "other"
+  ],
+  "SDR": {
+   "aspiration": null,
+   "other": null
+  }
+ },
+ "mel_band_roformer_bleed_suppressor_v1.ckpt": {
+  "Name": "Roformer Model: MelBand Roformer | Bleed Suppressor V1 by unwa-97chris",
+  "Type": "MDXC",
+  "Stems": [
+   "instrumental*",
+   "bleed"
+  ],
+  "SDR": {
+   "instrumental": null,
+   "bleed": null
+  }
+ },
+ "bs_roformer_vocals_resurrection_unwa.ckpt": {
+  "Name": "Roformer Model: BS Roformer | Vocals Resurrection by unwa",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "bs_roformer_instrumental_resurrection_unwa.ckpt": {
+  "Name": "Roformer Model: BS Roformer | Instrumental Resurrection by unwa",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "bs_roformer_instrumental_resurrection_gabox.ckpt": {
+  "Name": "Roformer Model: BS Roformer | Instrumental ResurrectioN by Gabox",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ },
+ "BS-Roformer-SW.ckpt": {
+  "Name": "Roformer Model: BS Roformer SW by jarredou",
+  "Type": "MDXC",
+  "Stems": [
+   "Unknown"
+  ],
+  "SDR": {
+   "unknown": null
+  }
+ }
+}

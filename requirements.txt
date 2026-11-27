@@ -1,0 +1,6 @@
+PyQt6>=6.6
+numpy>=1.24
+soundfile>=0.12
+sounddevice>=0.4.6
+imageio-ffmpeg>=0.4.9
+audio-separator>=0.47.1

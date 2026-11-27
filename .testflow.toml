@@ -1,0 +1,28 @@
+# testflow 配置 —— 见 tools/TESTFLOW.md
+#
+# 跑测试的唯一入口：
+#   python tools/testflow.py
+
+[project]
+name = "UVR Studio"
+report = ".testflow/last-run.json"
+
+[profiles.default]
+# 跑测试期间这些文件被改动，结论判 INVALID（只许重跑，不作解释）
+watch = [
+  "uvr_gui/**/*.py",
+  "tests/**/*.py",
+  "run.py",
+  "tools/*.py",
+]
+
+# 测试会生成的运行时文件，跑完自动清理
+artifacts = [
+  ".pytest_cache/**",
+]
+
+[[profiles.default.steps]]
+name = "pytest"
+command = ["{python}", "-m", "pytest", "tests", "-q"]
+parser = "pytest"
+timeout = 300

@@ -1,0 +1,41 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ---- 本地工具状态 ----
+.testflow/
+.tmp/
+.vscode/
+.idea/
+
+# ---- 用户数据（体积大，且因人而异）----
+# 模型权重（首次使用自动下载）
+models/
+# ffmpeg 二进制（启动时从 imageio-ffmpeg 硬链接过来）
+bin/
+# 分离输出与日志
+outputs/
+logs/
+# 按需下载的 CUDA 版 PyTorch（约 2.9GB）
+runtime/
+# 模型清单缓存 / 设置
+.cache/
+
+# ---- 打包中间产物 ----
+build/
+build_new/
+dist/
+dist_v1.1.0/
+.build_dist/
+*.zip
+*.spec.bak
+
+# ---- 编辑器 / 系统 ----
+.DS_Store
+Thumbs.db
+
+# ---- 工作区私有内容（记忆、交接文档、本机绝对路径）----
+.workbuddy/
+AGENTS.md
