@@ -613,3 +613,45 @@ def test_advertised_formats_are_all_handled(tmp_path):
     # 每个标称支持的扩展名都能被判定，不会因为探测异常直接崩
     for ext in AUDIO_EXTS:
         assert isinstance(needs_transcode(tmp_path / f"probe{ext}"), bool)
+
+
+# --------------------------------------------------------------------------- #
+# ffmpeg 选择与 pydub 绑定（打包版才能暴露的问题）
+# --------------------------------------------------------------------------- #
+def test_bundled_ffmpeg_wins_over_system_path(monkeypatch, tmp_path):
+    """系统里另有一个 ffmpeg 时也要用自带那个。
+
+    pydub 按 PATH 找 ffmpeg，一旦读用一个、写用另一个，
+    表现就是「能读不能写」，只回一个 returncode，极难查。
+    """
+    from uvr_gui.core import bootstrap
+
+    bundled = tmp_path / "bin"
+    bundled.mkdir()
+    fake = bundled / ("ffmpeg.exe" if sys.platform == "win32" else "ffmpeg")
+    fake.write_bytes(b"not a real exe")
+
+    monkeypatch.setattr(bootstrap, "BIN_DIR", bundled)
+    monkeypatch.setattr(bootstrap, "resource_dir", lambda: tmp_path / "empty")
+    monkeypatch.setattr(bootstrap, "_probe", lambda *_a, **_k: True)
+    monkeypatch.setattr(bootstrap, "_prepend_path", lambda *_a: None)
+    monkeypatch.setattr(bootstrap, "_FFMPEG_PATH", None)
+
+    assert bootstrap.ensure_ffmpeg() == str(fake)
+
+
+def test_harden_pydub_pins_absolute_converter():
+    """pydub 的 converter 必须被钉成绝对路径，否则跟着 PATH 漂。"""
+    from pydub import AudioSegment
+
+    from uvr_gui.core.bootstrap import _harden_pydub
+
+    original = AudioSegment.converter
+    try:
+        _harden_pydub(r"C:\tools\ffmpeg.exe")
+        assert AudioSegment.converter == r"C:\tools\ffmpeg.exe"
+        # 传空表示没找到 ffmpeg，这时不该乱改
+        _harden_pydub(None)
+        assert AudioSegment.converter == r"C:\tools\ffmpeg.exe"
+    finally:
+        AudioSegment.converter = original

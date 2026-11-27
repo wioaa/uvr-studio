@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Callable
 
 from .audio import AUDIO_EXTS, is_format_error, needs_transcode, transcode_to_wav
-from .bootstrap import MODELS_DIR, OUTPUTS_DIR, ensure_ffmpeg
+from .bootstrap import MODELS_DIR, OUTPUTS_DIR, ensure_ffmpeg, ffmpeg_path
 from .downloads import install_download_mirrors
 from .models import ModelInfo
 
@@ -433,6 +433,12 @@ class Engine:
                 _decode_to_temp_wav()
             except Exception as exc:
                 self._log("ERROR", f"输入转码失败：{exc}")
+                if not ffmpeg_path():
+                    self._log(
+                        "ERROR",
+                        "内置 ffmpeg 找不到，这类格式必须先转成 WAV 才能分离；"
+                        "安装包可能不完整，请重新解压或改用 WAV/FLAC。",
+                    )
                 raise
             self._log("INFO", f"输入 {input_path.suffix} 需转码，已转成临时 WAV")
 
@@ -477,14 +483,35 @@ class Engine:
             progress(P_INFER_END, "写入文件")
 
         # separate() 的返回值有时是相对 cwd 的文件名、有时是空列表，不可靠。
-        # 输出的 output_dir 已经指向本次运行目录，直接扫目录拿结果；
-        # 必须排掉运行前就存在的旧文件，否则会把上一次的结果当成本次产出。
+        # 输出的 output_dir 已经指向本次运行目录，直接扫目录拿结果。
+        #
+        # 「哪些是这次产出的」不能靠「路径不在运行前的快照里」判断：同名文件被
+        # 覆盖写时路径没变，会被当成旧文件漏掉，表现就是「明明 4 轨只显示 3 轨」。
+        # 改成看修改时间。以 "." 开头的是上游 pydub 的写盘临时文件
+        # （.xxx_(Vocals)_htdemucs.wav.ab12cd.wav），不能算成一条音轨。
         def _scan(only_new: bool) -> list[Path]:
-            return sorted(
-                p for p in out_dir.iterdir()
-                if p.is_file() and p.suffix.lower() in AUDIO_EXTS
-                and (not only_new or p not in old_files)
-            )
+            found: list[Path] = []
+            for p in out_dir.iterdir():
+                if not p.is_file() or p.suffix.lower() not in AUDIO_EXTS:
+                    continue
+                if p.name.startswith("."):
+                    continue
+                if only_new:
+                    try:
+                        if p.stat().st_mtime < started - 1:
+                            continue
+                    except OSError:
+                        continue
+                found.append(p)
+            return sorted(found)
+
+        # 上一轮写盘中断会留下点开头的半成品，删掉，免得越积越多
+        for junk in out_dir.iterdir():
+            if junk.is_file() and junk.name.startswith(".") and junk.suffix.lower() == ".wav":
+                try:
+                    junk.unlink()
+                except OSError:
+                    pass
 
         raw_paths = _scan(only_new=True)
         if not raw_paths:

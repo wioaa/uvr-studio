@@ -39,6 +39,23 @@ def collect(runtime: dict) -> list[str]:
     ff = runtime.get("ffmpeg")
     out.append(_line(bool(ff), "ffmpeg", str(ff or "未找到")))
 
+    # pydub 写盘：audio-separator 输出分轨就靠它，是打包后最容易崩的一环。
+    # 只报 returncode 看不出原因，所以失败时把 converter 与命令一起写出来。
+    try:
+        from .core.bootstrap import LOG_DIR
+
+        from pydub import AudioSegment
+
+        seg = AudioSegment.silent(duration=200, frame_rate=44100)
+        probe = LOG_DIR / "selftest_pydub.wav"
+        seg.export(str(probe), format="wav")
+        size = probe.stat().st_size
+        probe.unlink(missing_ok=True)
+        out.append(_line(size > 44, "pydub 写盘", f"{size}B · converter={AudioSegment.converter}"))
+    except Exception as exc:
+        detail = str(exc).replace("\n", " ")[:300]
+        out.append(_line(False, "pydub 写盘", f"{exc.__class__.__name__}: {detail}"))
+
     # 模型清单
     try:
         from .core.models import load_models, SNAPSHOT, CACHE

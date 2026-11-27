@@ -31,7 +31,7 @@ from .. import __version__
 from ..core import audio as audio_utils
 from ..core import presets as preset_defs
 from ..core import sources as source_config
-from ..core.bootstrap import OUTPUTS_DIR
+from ..core.bootstrap import LOG_DIR, OUTPUTS_DIR
 from ..core.downloads import reset_host_cache
 from ..core.engine import Cancelled, Engine, RunParams
 from ..core.models import ModelInfo, load_models, refresh_models
@@ -108,12 +108,41 @@ class DeviceProbeWorker(QObject):
 
 
 # --------------------------------------------------------------------------- #
+# 运行时信息（用于把“你到底跑的是哪一版”写清楚）
+# --------------------------------------------------------------------------- #
+def runtime_banner() -> str:
+    """一行话说清：打包版还是源码、exe 在哪、ffmpeg 有没有。"""
+    import sys
+
+    if getattr(sys, "frozen", False):
+        where = f"打包版 · {sys.executable}"
+    else:
+        where = f"源码运行 · {Path(__file__).resolve().parents[2]}"
+    ff = audio_utils.ffmpeg_path()
+    return f"{where} · ffmpeg {'可用' if ff else '缺失'}"
+
+
+def _rotate_log(limit_mb: float = 2.0) -> None:
+    """app.log 超过上限就滚一份，避免长期使用把盘塞满。"""
+    log = LOG_DIR / "app.log"
+    try:
+        if log.exists() and log.stat().st_size > limit_mb * 1024 * 1024:
+            backup = LOG_DIR / "app.log.1"
+            backup.unlink(missing_ok=True)
+            log.rename(backup)
+    except Exception:
+        pass
+
+
+# --------------------------------------------------------------------------- #
 # 主窗口
 # --------------------------------------------------------------------------- #
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("UVR Studio  ·  人声分离")
+        # 版本号写在标题栏：用户截图报错时能一眼看出他跑的是哪一版，
+        # 省掉“到底是不是旧进程”的来回猜测。
+        self.setWindowTitle(f"UVR Studio  ·  人声分离  ·  v{__version__}")
         self.setMinimumSize(1200, 800)
         self.setStyleSheet(build_qss())
 
@@ -144,6 +173,8 @@ class MainWindow(QMainWindow):
         self._build_ui()
         self._bind_shortcuts()
         self._set_ready(False)
+        _rotate_log()
+        self._log("INFO", f"UVR Studio v{__version__} · {runtime_banner()}")
         self._log("INFO", f"下载源 · {source_config.current().describe()}")
         # 开局就落到默认组合（人声+伴奏 · 均衡），省得用户对着两行空转；
         # 不展开参数面板，默认值不需要占用右栏高度
@@ -670,7 +701,14 @@ class MainWindow(QMainWindow):
         self.progress.setVisible(False)
         self.status.setText("分离失败")
         self._log("ERROR", message)
-        QMessageBox.warning(self, "分离失败", f"{message}\n\n详情见运行日志。")
+        # 失败对话框里带上版本与运行位置：用户截图就够了，不用再问“你跑的是哪个 exe”。
+        QMessageBox.warning(
+            self,
+            "分离失败",
+            f"{message}\n\n"
+            f"版本 v{__version__}\n{runtime_banner()}\n"
+            f"详情见运行日志：{LOG_DIR / 'app.log'}",
+        )
 
     # -- 结果 ---------------------------------------------------------------
     def _render_stems(self, result) -> None:  # noqa: ANN001
@@ -803,6 +841,15 @@ class MainWindow(QMainWindow):
         self.log_view.append(f'<span style="color:{color}">{safe}</span>')
         bar = self.log_view.verticalScrollBar()
         bar.setValue(bar.maximum())
+
+        # 同时落盘。用户报错时只看得到最后一句话，而“有没有转码”“跑的是哪一版”
+        # 这些判断依据全在日志里；不落盘就只能靠猜。
+        try:
+            LOG_DIR.mkdir(parents=True, exist_ok=True)
+            with (LOG_DIR / "app.log").open("a", encoding="utf-8") as fh:
+                fh.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {level:<5} {message}\n")
+        except Exception:
+            pass
 
     def _open_settings(self) -> None:
         from .settings_dialog import open_settings
