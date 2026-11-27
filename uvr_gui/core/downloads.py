@@ -122,10 +122,13 @@ def fetch_from(
             # 原地址失败 → 记下这个域名，后续同域名的文件直接走镜像
             if candidate == origin and sources.is_github(candidate):
                 _dead_hosts.add(host)
+    if not errors:
+        raise RuntimeError(
+            "没有可尝试的下载地址：候选都被标记为不可用了。"
+            "换个下载源或重启程序即可重试。"
+        )
     hint = (
         "\n提示：可在「设置 → 下载源」里换一个镜像，或填自定义地址（支持 {url}/{name} 占位符）。"
-        if errors
-        else ""
     )
     raise RuntimeError("全部下载源都失败：\n  " + "\n  ".join(errors) + hint)
 

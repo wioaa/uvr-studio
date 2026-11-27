@@ -175,8 +175,8 @@ def load() -> Sources:
     return replace(Sources(), **cleaned)
 
 
-def save(sources: Sources) -> Sources:
-    """只覆盖 download 段，GPU 开关等其它设置原样保留。"""
+def save(sources: Sources) -> bool:
+    """只覆盖 download 段，GPU 开关等其它设置原样保留。返回是否真的写进磁盘。"""
     path = _settings_file()
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -193,16 +193,17 @@ def save(sources: Sources) -> Sources:
             "mirror_custom": sources.mirror_custom,
         }
         path.write_text(json.dumps(raw, ensure_ascii=False, indent=1), encoding="utf-8")
+        return True
     except Exception:
-        pass
-    return sources
+        # 目录只读之类：界面必须知道没存上，不能假装成功
+        return False
 
 
 def current() -> Sources:
     return load()
 
 
-def reset() -> Sources:
+def reset() -> bool:
     return save(Sources())
 
 

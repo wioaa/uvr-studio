@@ -213,6 +213,12 @@ class SettingsDialog(QDialog):
             return "选了「模型源头 · 自定义」但没填地址。"
         if cfg.mirror == "custom" and not cfg.mirror_custom:
             return "选了「镜像源 · 自定义」但没填地址。"
+        for label, value in (
+            ("模型源头", cfg.origin_custom),
+            ("镜像源", cfg.mirror_custom),
+        ):
+            if value and not value.startswith(("http://", "https://")):
+                return f"{label}的自定义地址要以 http:// 或 https:// 开头。"
         return ""
 
     def _reset(self) -> None:
@@ -280,7 +286,9 @@ class SettingsDialog(QDialog):
         if problem:
             self.note.setText(problem)
             return
-        sources.save(cfg)
+        if not sources.save(cfg):
+            self.note.setText("设置没能写入 .cache/settings.json（目录只读？），这次只对当前窗口生效。")
+            return
         self.accept()
 
     def closeEvent(self, event) -> None:  # noqa: N802
