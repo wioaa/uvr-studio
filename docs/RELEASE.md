@@ -29,7 +29,11 @@ python tools/build.py --zip
 产物：
 
 - `dist/UVR Studio/` —— onedir，约 900MB（exe + `_internal`）
-- `dist/UVR Studio.zip` —— 约 325MB，不含 models / outputs / runtime / logs / .cache
+- `dist/UVR-Studio-<版本>.zip` —— 约 325MB，不含 models / outputs / runtime / logs / .cache
+
+文件名带版本号、**不含空格**：GitHub Release 会把产物名里的空格自动换成点
+（`UVR Studio.zip` → `UVR.Studio.zip`），README 里写的名字就对不上了。
+上传时如果脚本自己拼名字，也要照这个规则来；传错了只能删掉重传，改名不算数。
 
 打包脚本会保留 `dist/UVR Studio/` 里的用户资产。**不要**为了「干净」去删这个目录，
 里面可能有 2.9GB 的 CUDA 运行时。
@@ -92,7 +96,7 @@ git push origin main --tags
 上传两个产物：
 
 - `UVR-Studio-<版本>-setup.exe`（推荐给普通用户）
-- `UVR Studio.zip`（免安装）
+- `UVR-Studio-<版本>.zip`（免安装）
 
 Release 说明里写清楚：这个版本改了什么、有没有破坏性变更、已知问题。
 

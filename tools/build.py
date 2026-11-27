@@ -102,10 +102,19 @@ def sync_to_dist(stage_app: Path) -> Path:
 
 
 def make_zip(target_app: Path) -> Path:
-    """压成 zip，跳过 models / outputs / runtime 等运行时目录。"""
+    """压成 zip，跳过 models / outputs / runtime 等运行时目录。
+
+    文件名带版本号且不含空格：GitHub Release 会把产物名里的空格替换成点，
+    上传后 `UVR Studio.zip` 会变成 `UVR.Studio.zip`，README 的链接就对不上了。
+    """
     import zipfile
 
-    archive = DIST / f"{APP_NAME}.zip"
+    from uvr_gui import __version__
+
+    archive = DIST / f"UVR-Studio-{__version__}.zip"
+    for stale in DIST.glob("UVR*Studio*.zip"):
+        if stale != archive:
+            _drop(stale)
     if archive.exists():
         _drop(archive)
 

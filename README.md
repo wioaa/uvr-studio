@@ -62,7 +62,7 @@ UVR（Ultimate Vocal Remover）效果很好，但它的官方界面是 Tkinter �
 
 ### 方式一：安装包（推荐）
 
-到 [Releases](../../releases) 下载 `UVR-Studio-<版本>-setup.exe`，双击安装。
+到 [Releases](../../releases/latest) 下载 `UVR-Studio-<版本>-setup.exe`（约 225MB），双击安装。
 
 - 默认装到 `%LOCALAPPDATA%\Programs\UVR Studio`（当前用户目录，**不是** Program Files）。
   这是刻意的：程序把模型、分离结果、GPU 运行时放在自己目录下，装进 Program Files
@@ -73,7 +73,7 @@ UVR（Ultimate Vocal Remover）效果很好，但它的官方界面是 Tkinter �
 
 ### 方式二：免安装 zip
 
-到 [Releases](../../releases) 下载 `UVR Studio.zip`，解压后双击 `UVR Studio.exe`。
+到 [Releases](../../releases/latest) 下载 `UVR-Studio-<版本>.zip`（约 325MB），解压后双击 `UVR Studio.exe`。
 
 > Releases 里还没有产物时，可以先用方式三跑源码，或者自己打一个：
 > `python tools/build.py --zip`（见[打包成 exe](#打包成-exe)）。
