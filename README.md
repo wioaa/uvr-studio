@@ -30,8 +30,7 @@ Windows 桌面版人声分离工具（PyQt6）。后端是 [audio-separator](htt
 - [下载源设置](#下载源设置你在国内最可能需要改的地方)
 - [GPU 加速](#gpu-加速)
 - [打包成 exe](#打包成-exe)
-- [已知限制](#已知限制)
-- [项目结构](#项目结构)
+- [已知限制](#已知限制)- [项目结构](#项目结构)
 - [致谢与许可](#致谢与许可)
 
 ## 它解决什么问题
@@ -61,19 +60,29 @@ UVR（Ultimate Vocal Remover）效果很好，但它的官方界面是 Tkinter �
 
 ## 安装
 
-### 方式一：直接用打包版（推荐）
+### 方式一：安装包（推荐）
+
+到 [Releases](../../releases) 下载 `UVR-Studio-<版本>-setup.exe`，双击安装。
+
+- 默认装到 `%LOCALAPPDATA%\Programs\UVR Studio`（当前用户目录，**不是** Program Files）。
+  这是刻意的：程序把模型、分离结果、GPU 运行时放在自己目录下，装进 Program Files
+  普通用户就写不进去，模型和 CUDA 运行时都会下载失败。
+- 向导里会显示最终用户许可协议（跟随系统语言，中文 / English）。
+- **卸载不会删** `models` / `outputs` / `runtime`，重装可直接复用；确认不要了再手动删目录。
+- 支持 Windows 10/11 x64，不需要装 Python、不需要装 ffmpeg。
+
+### 方式二：免安装 zip
 
 到 [Releases](../../releases) 下载 `UVR Studio.zip`，解压后双击 `UVR Studio.exe`。
 
-> Releases 里还没有产物时，可以先用方式二跑源码，或者自己打一个：
-> `pip install pyinstaller && python tools/build.py --zip`（见[打包成 exe](#打包成-exe)）。
+> Releases 里还没有产物时，可以先用方式三跑源码，或者自己打一个：
+> `python tools/build.py --zip`（见[打包成 exe](#打包成-exe)）。
 
 - **必须整个文件夹一起用**，`_internal/` 少了任何东西都起不来。
 - 解压后约 900MB，压缩包约 325MB，体积主要来自 torch、ffmpeg、Qt。
 - 首次使用某个模型时才下载权重（`htdemucs` 约 80MB，Roformer 约 600MB），所以包体里不含模型。
-- 支持 Windows 10/11 x64，无需装 Python、无需装 ffmpeg。
 
-### 方式二：源码运行
+### 方式三：源码运行
 
 需要 Python 3.10+，Windows 上实测 3.13 可用。
 
@@ -191,6 +200,9 @@ CUDA 版 PyTorch 光 wheel 就 2GB，所以没打进安装包，做成按需下�
 pip install pyinstaller
 python tools/build.py              # 产物在 dist/UVR Studio/
 python tools/build.py --zip        # 额外压成 zip（不含用户数据）
+
+python tools/build_installer.py    # 打安装包（需 Inno Setup 6，产物在 dist/installer/）
+python tools/build_installer.py --fast   # 换 lzma2/normal，编译快一半
 ```
 
 产物是 **onedir** 而非 onefile：光 torch 就 371MB，onefile 每次启动都要解压整包。
@@ -208,6 +220,8 @@ python tools/build.py --zip        # 额外压成 zip（不含用户数据）
 踩过的坑都记在 `docs/PACKAGING.md`，最要命的三条：架构模块是字符串拼出来的，要手写
 `hiddenimports`；**不能**排除 torchvision（`onnx2torch` 无条件 import，排掉 39 个 MDX 全废）；
 `copy_metadata("audio-separator")` 不能漏，否则建 `Separator` 时 `metadata.distribution` 返回 None。
+
+完整的发版清单（版本号、安装包、许可证、Release 上传）见 [docs/RELEASE.md](docs/RELEASE.md)。
 
 ## 已知限制
 
@@ -263,4 +277,18 @@ python tools/testflow.py     # 49 个用例，约 2 秒
 - [Demucs](https://github.com/facebookresearch/demucs) / [MDX-Net](https://github.com/kuai6/MDX-Net) / [BS-Roformer](https://github.com/viperx-ai) —— 各架构原作者
 - [hf-mirror.com](https://hf-mirror.com)、ghproxy 等镜像服务 —— 让国内下载变成可能
 
-代码以 [MIT License](LICENSE) 发布。模型权重不随仓库分发，各自遵循原作者的许可。
+代码以 [GNU General Public License v3.0](LICENSE) 发布。模型权重不随仓库或安装包分发，
+各自遵循原作者的许可。
+
+为什么是 GPL-3.0：程序用了 PyQt6 的免费版（GPL v3 / 商业双授权），随包分发的 ffmpeg
+也是 GPL 构建。按 GPL 的要求，分发二进制时必须同样以 GPL 兼容的方式提供源码，
+标成 MIT 会造成许可证冲突，所以整体统一到 GPL-3.0。
+
+第三方组件的许可证随安装包提供（安装后是 `licenses/` 目录，仓库里对应
+`installer/licenses/`，由 `tools/collect_licenses.py` 自动收集）。主要组件：
+PyQt6（GPL-3.0）、FFmpeg（GPL）、PyTorch（BSD-3）、audio-separator（MIT）、
+Demucs（MIT）、ONNX Runtime（MIT）、librosa（ISC）。
+
+最终用户许可协议：[installer/EULA.zh_CN.txt](installer/EULA.zh_CN.txt) /
+[installer/EULA.en.txt](installer/EULA.en.txt)。它是 GPL-3.0 的补充条款，
+只涉及担保、责任、商标与支持范围；**与 GPL-3.0 冲突时以 GPL-3.0 为准**。

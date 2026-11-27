@@ -31,6 +31,8 @@ dist_v1.1.0/
 .build_dist/
 *.zip
 *.spec.bak
+# 第三方许可证文本：由 tools/collect_licenses.py 生成，随安装包分发，不进仓库
+installer/licenses/
 
 # ---- 编辑器 / 系统 ----
 .DS_Store
