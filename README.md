@@ -67,7 +67,9 @@ UVR（Ultimate Vocal Remover）效果很好，但它的官方界面是 Tkinter �
 - 默认装到 `%LOCALAPPDATA%\Programs\UVR Studio`（当前用户目录，**不是** Program Files）。
   这是刻意的：程序把模型、分离结果、GPU 运行时放在自己目录下，装进 Program Files
   普通用户就写不进去，模型和 CUDA 运行时都会下载失败。
-- 向导里会显示最终用户许可协议（跟随系统语言，中文 / English）。
+- 向导里会显示最终用户许可协议（跟随系统语言，中文 / English）。它是**信息页**，
+  只有「下一步」，不需要点击同意即可继续 —— 本软件是 GPL-3.0 程序，接收副本
+  本身不要求接受许可（GPL-3.0 第 9 条）。
 - **卸载不会删** `models` / `outputs` / `runtime`，重装可直接复用；确认不要了再手动删目录。
 - 支持 Windows 10/11 x64，不需要装 Python、不需要装 ffmpeg。
 
@@ -288,6 +290,7 @@ tools/
 ├── build_installer.py     # 打 Inno Setup 安装包
 ├── publish_release.py     # 建 tag 并上传 Release 产物
 ├── make_splash.py         # 生成启动画面（assets/splash.png）
+├── fix_eula_encoding.py   # EULA 转 BOM+CRLF 并做约束自检
 └── collect_licenses.py    # 收集第三方许可证
 ```
 
@@ -320,6 +323,10 @@ python tools/testflow.py     # 51 个用例，约 3 秒
 PyQt6（GPL-3.0）、FFmpeg（GPL）、PyTorch（BSD-3）、audio-separator（MIT）、
 Demucs（MIT）、ONNX Runtime（MIT）、librosa（ISC）。
 
-最终用户许可协议：[installer/EULA.zh_CN.txt](installer/EULA.zh_CN.txt) /
-[installer/EULA.en.txt](installer/EULA.en.txt)。它是 GPL-3.0 的补充条款，
-只涉及担保、责任、商标与支持范围；**与 GPL-3.0 冲突时以 GPL-3.0 为准**。
+最终用户许可协议：[installer/EULA.zh_CN.txt](installer/EULA.zh_CN.txt)（正式文本）/
+[installer/EULA.en.txt](installer/EULA.en.txt)（译文，以中文版为准）。
+
+它**不是许可合同**，是 GPL-3.0 的补充声明：说明 GPL-3.0 如何适用于本软件，并就
+GPL-3.0 未涉及、且其第 7 条允许分发者声明的事项（免责、责任限制、商标、模型文件与
+生成内容的权利归属）作出说明。因此安装时**不需要同意**——GPL-3.0 第 9 条本身就不
+要求接收副本时接受许可。**与 GPL-3.0 冲突时，一律以 GPL-3.0 为准。**

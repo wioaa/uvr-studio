@@ -66,11 +66,16 @@ MinVersion=10.0
 CloseApplications=yes
 RestartApplications=no
 AllowNoIcons=yes
-LicenseFile=EULA.zh_CN.txt
+; 用 InfoBeforeFile 而不是 LicenseFile：
+;   LicenseFile 会生成"我接受 / 我不接受"页，不接受就装不下去 —— 这是
+;   「必须同意才能安装」的门槛。GPL-3.0 第 9 条明确接收副本不要求接受
+;   许可，设这个门槛与该条冲突。InfoBeforeFile 是纯信息页，只有"下一步"，
+;   用户能完整看到 EULA，但不需要同意。
+InfoBeforeFile=EULA.zh_CN.txt
 
 [Languages]
-Name: "chinesesimp"; MessagesFile: "lang\ChineseSimplified.isl"; LicenseFile: "EULA.zh_CN.txt"
-Name: "english"; MessagesFile: "compiler:Default.isl"; LicenseFile: "EULA.en.txt"
+Name: "chinesesimp"; MessagesFile: "lang\ChineseSimplified.isl"; InfoBeforeFile: "EULA.zh_CN.txt"
+Name: "english"; MessagesFile: "compiler:Default.isl"; InfoBeforeFile: "EULA.en.txt"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
@@ -83,6 +88,9 @@ Source: "{#SourceDir}\*"; DestDir: "{app}"; \
 ; GPL-3.0 要求随二进制提供各组件的许可证文本
 Source: "licenses\*"; DestDir: "{app}\licenses"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "..\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
+; EULA 与软件一起安装，卸载时不删（用户可能仍需查阅许可条款）
+Source: "EULA.zh_CN.txt"; DestDir: "{app}"; DestName: "EULA.txt"; Flags: ignoreversion
+Source: "EULA.en.txt"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\{#AppName}"; Filename: "{app}\{#AppExeName}"

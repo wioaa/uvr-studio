@@ -1,233 +1,458 @@
-﻿UVR Studio End User License Agreement
-EULA · Version 1.0 · 2026-11-27
+﻿UVR Studio End User License Agreement (EULA)
+-- Supplementary Notice to the GNU General Public License v3
 
-================================================================
-1. WHAT THIS AGREEMENT IS
-================================================================
+EULA version 2.0 - Effective 29 November 2026
+Applies to: UVR Studio 1.2.1C and later versions
 
-This agreement is between you ("you") and the author of UVR Studio
-("the author"), and covers the UVR Studio installer, the executable
-program and the files shipped with it (together, "the software").
+Licensor: [TO BE CONFIRMED: legal name of the individual developer
+or registered entity]
+Project repository: https://github.com/wioaa/uvr-studio
+Contact: see Section 13
 
-The software is released under the GNU General Public License,
-version 3 ("GPL-3.0"). The full text is included with the installer
-(see the LICENSE file in the installation directory) and is also
-available at https://www.gnu.org/licenses/gpl-3.0.txt.
-
-This agreement supplements GPL-3.0. It addresses only matters that
-GPL-3.0 leaves to the distributor: warranty, liability, trademarks,
-third-party components and the scope of support.
-
-WHERE THIS AGREEMENT CONFLICTS WITH GPL-3.0, GPL-3.0 CONTROLS.
-No right granted to you by GPL-3.0 is reduced or conditioned by this
-agreement.
-
-If you do not agree to this agreement, do not install or use the
-software.
+This is a translation of the Chinese text. The Chinese version is the
+official text and prevails in case of any discrepancy (see Section 14.4).
 
 
 ================================================================
-2. LICENSE GRANT
+READ THIS FIRST
 ================================================================
 
-Subject to GPL-3.0 and this agreement, the author grants you a free,
-non-exclusive license to:
+Under Article 496 of the Civil Code of the People's Republic of China,
+the Licensor highlights below the clauses that have a material bearing
+on your rights and obligations. These clauses are also marked
+[IMPORTANT] in the body, and the installer displays this document in
+full on a separate page.
 
-1. install and use the software on any number of devices, including
-   for commercial or revenue-generating purposes;
-2. copy and redistribute unmodified copies of the software;
-3. modify the source code and redistribute your modified versions.
+  * Sections 7 (Disclaimer) and 8 (Limitation of Liability) exclude or
+    limit the Licensor's liability. Those limitations do not apply to
+    personal injury, nor to damage to property caused intentionally or
+    by gross negligence (see Sections 7.4 and 8.3).
 
-When you redistribute the software or a modified version, you must
-also satisfy GPL-3.0, which includes providing the complete
-corresponding source code to recipients and keeping the original
-copyright and license notices intact.
+  * Section 6 (Your Audio and Generated Content) allocates
+    responsibility for input audio and separated output. Separated
+    output usually remains a derivative of the original recording;
+    obtain authorisation before any commercial use (see Section 6.4).
+
+  * Section 5 (Model Files) states that the Licensor does not warrant
+    that model files may be used commercially.
+
+  * Section 10 (Governing Law and Dispute Resolution) designates the
+    laws of the People's Republic of China and expressly preserves your
+    statutory right to choose a competent court (see Section 10.3).
+
+You do not need to accept this document in order to install, run, copy
+or distribute this software. See Section 1.3.
 
 
 ================================================================
-3. WHAT YOU MAY NOT DO
+1. NATURE OF THIS DOCUMENT
 ================================================================
 
-1. Remove, conceal or alter copyright notices, license notices or
-   attribution contained in the software;
-2. Use the name "UVR Studio", the author's name or related marks to
-   endorse your distribution or modified version, or to imply an
-   official relationship;
-3. Impose further restrictions on recipients that this agreement or
-   GPL-3.0 does not permit.
+1.1 This software is free software. Its licence derives entirely from
+    the GNU General Public License, version 3 ("GPL-3.0"). The full
+    text of GPL-3.0 accompanies this software as LICENSE.txt and is
+    also available at https://www.gnu.org/licenses/gpl-3.0.txt.
 
-This agreement does not prevent you from charging for media or
-services. GPL-3.0 permits distribution for a fee, provided you do
-not restrict the recipient's rights under GPL-3.0.
+1.2 This document is not a licence agreement. It is not a
+    replacement for, amendment to, or supplement to GPL-3.0. It does
+    only three things:
+
+    (a) it explains how GPL-3.0 applies to this software;
+    (b) it states positions on matters that GPL-3.0 does not address
+        and that GPL-3.0 Section 7 permits a distributor to state
+        (disclaimer of warranty, limitation of liability,
+        origin marking, trademarks);
+    (c) it performs the notification duties that the laws of the
+        People's Republic of China impose on standard-form
+        disclaimers and standard terms.
+
+1.3 You do not need to accept this document in order to install, run
+    or copy this software. GPL-3.0 Section 9 is titled "Acceptance Not
+    Required for Having Copies" and provides that you are not required
+    to accept the licence in order to receive or run a copy of the
+    program. This document imposes no acceptance requirement as a
+    precondition for installation or use.
+
+1.4 If this document conflicts with GPL-3.0, GPL-3.0 prevails. The
+    conflicting part is treated as absent and the remainder of this
+    document continues to apply.
+
+1.5 This document does not add conditions to, reduce, or withdraw any
+    right granted to you by GPL-3.0. No right granted by GPL-3.0 is
+    affected by this document.
+
+1.6 This document imposes no obligation on your downstream
+    recipients. Your downstream recipients are bound by GPL-3.0 alone
+    (see GPL-3.0 Section 10). Under GPL-3.0 Section 7, additional
+    terms beyond those listed in items (a) to (f) of that section are
+    "further restrictions" that a recipient may remove. This document
+    therefore uses only the categories of terms that Section 7 permits
+    and imposes no other restriction.
+
+
+================================================================
+2. RIGHTS GRANTED BY GPL-3.0
+================================================================
+
+2.1 Under GPL-3.0 you may:
+
+    (a) run this software for any purpose;
+    (b) study how it works and modify it to suit your needs;
+    (c) copy and distribute verbatim copies of it;
+    (d) distribute versions you have modified;
+    (e) charge a fee for distributing it.
+
+2.2 Under GPL-3.0 Sections 4 to 6, when you convey this software or a
+    modified version, you must include the complete corresponding
+    source code, keep the original copyright and licence notices, and
+    give recipients a copy of the licence as GPL-3.0 requires. Those
+    obligations arise from GPL-3.0 itself, not from this document.
+
+2.3 This section is explanatory only and grants nothing new. Where its
+    wording differs from the text of GPL-3.0, the text of GPL-3.0
+    prevails.
+
+2.4 This document contains no termination clause and provides for no
+    termination, revocation or lapse of any licence. Termination and
+    reinstatement of the licence are governed solely by GPL-3.0
+    Section 8, including the 30-day cure period set out there: your
+    licence is reinstated permanently if you cure the violation within
+    30 days of receiving notice, and is reinstated if you cease all
+    violation. This document does not alter, shorten or remove those
+    rules.
+
+
+================================================================
+3. NAME AND TRADEMARK
+================================================================
+
+3.1 This document grants you no right to use the name "UVR Studio",
+    the application icon, or any other identifying mark.
+
+3.2 GPL-3.0 Section 7(e) permits a distributor to decline to grant
+    rights under trademark law. Section 3.1 is therefore a trademark
+    matter and does not constitute a licence condition outside
+    GPL-3.0. It does not restrict any right granted by GPL-3.0,
+    including distribution of modified versions; you may give your
+    modified version a different name.
+
+3.3 You must not represent your modified version as published or
+    endorsed by the Licensor. GPL-3.0 Section 7(c) permits a
+    distributor to prohibit misrepresentation of origin.
 
 
 ================================================================
 4. THIRD-PARTY COMPONENTS
 ================================================================
 
-The software includes third-party open-source components. Their
-licenses take precedence over this agreement and may grant you
-additional rights. Principal components:
+4.1 This software includes the third-party components listed below.
+    Each is governed by its own licence, which prevails over this
+    document and may grant you additional rights not mentioned here.
 
-  Component                 License
-  ----------------------------------------------------------------
-  PyQt6 / Qt 6              GPL-3.0 (or Riverbank commercial)
-  FFmpeg                    GPL (this installer bundles an
-                            --enable-gpl build)
-  PyTorch                   BSD-3-Clause
-  ONNX Runtime              MIT
-  audio-separator           MIT
-  Demucs                    MIT
-  librosa                   ISC
-  NumPy                     BSD-3-Clause
-  soundfile / libsndfile    LGPL-2.1
-  Python                    PSF License
+    Component             Licence
+    --------------------------------------------------------
+    PyQt6                 GPL-3.0
+    Qt 6                  GPL-3.0 / LGPL-3.0
+    sip                   BSD-2-Clause / GPL-3.0
+    PyTorch               BSD-3-Clause
+    torchvision           BSD-3-Clause
+    ONNX Runtime          MIT
+    audio-separator       MIT
+    Demucs                MIT
+    librosa               ISC
+    resampy               ISC
+    NumPy                 BSD-3-Clause
+    SciPy                 BSD-3-Clause
+    Numba                 BSD-2-Clause
+    llvmlite              BSD-2-Clause
+    soundfile             BSD-3-Clause
+    libsndfile            LGPL-2.1
+    soxr                  LGPL-2.1
+    pydub                 MIT
+    imageio-ffmpeg        BSD-2-Clause
+    FFmpeg 7.1            GPL-3.0
+    Python 3.13           PSF License
+    PyInstaller loader    [TO BE CONFIRMED]
 
-License texts for these components are shipped in the licenses
-directory of the installer. Keep them when redistributing.
+4.2 The full licence texts and provenance notes for these components
+    ship with the installer, in the licenses subdirectory of the
+    installation folder; see THIRD-PARTY.md there for the index.
 
-Separation models (.onnx / .pth / .yaml weights and configuration)
-are published separately by the UVR community and by individual
-model authors. They are not covered by GPL-3.0 and remain under the
-terms declared by their respective authors. When you download a
-model through the software, your relationship is with that model's
-publisher.
+4.3 The project holds no commercial licence for PyQt6 and therefore
+    uses and distributes PyQt6 and Qt 6 under GPL-3.0.
 
+4.4 The FFmpeg binary shipped with the installer is a gyan.dev build
+    (ffmpeg 7.1 essentials, static, configured with --enable-gpl and
+    --enable-version3) and is distributed under GPL-3.0. The build
+    configuration and source download locations are recorded in
+    licenses/FFmpeg/NOTICE.txt.
 
-================================================================
-5. AUDIO YOU PROCESS
-================================================================
+4.5 This document makes no warranty or quality commitment regarding
+    third-party components. Defects, licence changes or abandoned
+    maintenance of those components are the responsibility of their
+    publishers.
 
-Using the software does not change the ownership of the audio files
-you import. The author claims no rights over your content and takes
-no responsibility for the lawfulness of what you process.
-
-Make sure you hold the necessary rights to the audio you process.
-Commercial use of third-party works usually requires a license from
-the rights holder.
-
-
-================================================================
-6. NO WARRANTY
-================================================================
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE AND
-NON-INFRINGEMENT.
-
-Separation output is produced by machine-learning models and may
-exhibit distortion, bleed, phase shift, residual vocals or missing
-instruments. The author makes no representation about separation
-quality and does not warrant fitness for any particular purpose.
-
-The software has not undergone systematic code review (see the
-project README). Verify results before relying on them.
+4.6 If a third-party licence conflicts with this document, that
+    licence prevails.
 
 
 ================================================================
-7. LIMITATION OF LIABILITY
+5. MODEL FILES (DECLARED SEPARATELY FROM THE SOFTWARE LICENCE)
 ================================================================
 
-TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE AUTHOR SHALL
-NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY OR
-CONSEQUENTIAL DAMAGES, INCLUDING BUT NOT LIMITED TO LOSS OF PROFITS,
-LOSS OF DATA, BUSINESS INTERRUPTION, DAMAGE TO EQUIPMENT OR
-THIRD-PARTY CLAIMS.
+5.1 This software can download, load and run machine-learning model
+    files (.onnx, .pth, .yaml and similar; "model files"). Model files
+    are not part of this software, are not covered by the GPL-3.0 grant,
+    and are not addressed by this document.
 
-TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE AUTHOR'S
-TOTAL AGGREGATE LIABILITY UNDER THIS AGREEMENT SHALL NOT EXCEED THE
-AMOUNT YOU ACTUALLY PAID FOR THE SOFTWARE (THIS IS FREE SOFTWARE,
-SO THAT AMOUNT IS TYPICALLY ZERO).
+5.2 Model files are released separately by the UVR community and by
+    individual model publishers, and are governed by the terms those
+    publishers state. The Licensor has not verified those terms
+    individually and does not hold complete licensing information
+    about them [TO BE CONFIRMED: the terms stated by each publisher
+    govern].
 
-Some jurisdictions do not allow the exclusion of implied warranties
-or the limitation of incidental damages. In such jurisdictions these
-clauses apply only to the extent permitted, and the remaining
-clauses stay in effect.
+5.3 The Licensor makes no licensing representation regarding model
+    files and in particular does not warrant that they:
 
+    (a) may be used for commercial purposes;
+    (b) may be redistributed, sublicensed, or used to train other
+        models;
+    (c) are free of third-party rights claims in their training data,
+        provenance or ownership;
+    (d) may lawfully be used in any given jurisdiction.
 
-================================================================
-8. SUPPORT AND UPDATES
-================================================================
+5.4 If you intend to use model files, or output produced with them,
+    for commercial purposes, you must verify the terms with the
+    relevant publisher and obtain any necessary authorisation.
 
-The author provides no technical support and makes no commitment
-regarding response times, fix times or release cadence.
+5.5 Downloading model files through this software establishes a
+    relationship between you and the relevant model publisher. The
+    Licensor is not a party to that relationship and bears no
+    obligation or liability arising from it.
 
-This is a personal, amateur (vibecoded) project. Report issues via
-the project's issue tracker; the author will address them as time
-permits, with no obligation to do so.
-
-
-================================================================
-9. TERMINATION
-================================================================
-
-Your license under this agreement terminates automatically if you
-breach this agreement or GPL-3.0.
-
-The termination and reinstatement rules of GPL-3.0 (section 8) also
-apply. Obligations regarding copies you have already distributed
-survive termination.
+5.6 Model files are hosted by third-party platforms. The Licensor does
+    not warrant that download locations remain available or that
+    transferred content is unaltered. Verify the provenance of files
+    yourself.
 
 
 ================================================================
-10. GOVERNING LAW AND DISPUTES
+6. YOUR AUDIO AND GENERATED CONTENT
 ================================================================
 
-This agreement is governed by the laws of the People's Republic of
-China, excluding its conflict-of-law rules.
+6.1 Ownership of audio files you import into this software is not
+    changed by your use of the software.
 
-Disputes arising under this agreement shall be submitted to the
-competent court at the author's place of residence.
+6.2 This software runs locally on your device and does not upload your
+    imported audio, separated output or usage records to the Licensor.
+    When you choose to download models, only the download request is
+    sent to the model hosting platform.
 
-Section 11 of GPL-3.0 (attorney fees) is unaffected by this
-agreement.
+6.3 Tracks produced by separation ("output tracks") are the result of
+    processing input audio. The Licensor claims no copyright or other
+    rights in output tracks, and claims no share of ownership or
+    revenue in them.
+
+6.4 [IMPORTANT] The absence of a claim by the Licensor does not mean
+    output tracks are unrestricted. Output tracks usually remain
+    derivative works of the original recording, and the rights of the
+    original right holders (including composers, lyricists, performers
+    and phonogram producers) are not extinguished by separation. If
+    you publish, commercially release or otherwise exploit output
+    tracks, you must determine and obtain the necessary authorisation
+    yourself.
+
+6.5 You must ensure that you hold lawful authority to process the
+    audio you import. The Licensor does not review or monitor the
+    content you process and is not responsible for the lawfulness of
+    your processing. Third-party claims arising from content you
+    process are yours to bear.
+
+6.6 You grant the Licensor no licence in respect of input audio or
+    output tracks.
 
 
 ================================================================
-11. CHANGES TO THIS AGREEMENT
+7. DISCLAIMER OF WARRANTY
 ================================================================
 
-The author may update this agreement with new releases. The updated
-agreement ships with the new version, and continued use of that
-version constitutes acceptance.
+7.1 This software is provided "as is". To the extent permitted by
+    applicable law, the Licensor gives no express or implied warranty,
+    including merchantability, fitness for a particular purpose, title
+    and non-infringement.
 
-Version and date of each revision are recorded below.
+7.2 Separation results are produced by machine-learning models and may
+    exhibit distortion, bleed, phase shift, vocal residue, missing
+    instruments or complete failure. The Licensor makes no commitment
+    regarding separation quality or model performance.
 
-  EULA version   Date          Applies to
-  ----------------------------------------------------------------
-  1.0            2026-11-27    UVR Studio 1.2.1B and later
+7.3 The code in this project has not undergone systematic security
+    review or formal verification (see the project documentation).
+    Verify results yourself before relying on them.
+
+7.4 [IMPORTANT] This section does not exclude or limit the Licensor's
+    liability for damage to your property caused intentionally or by
+    gross negligence, nor liability for personal injury. Such
+    liability cannot be excluded in advance under Article 506 of the
+    Civil Code of the People's Republic of China.
+
+7.5 This section is made under GPL-3.0 Section 7(a) and is a category
+    of term that section permits.
 
 
 ================================================================
-12. OBTAINING THE SOURCE
+8. LIMITATION OF LIABILITY
 ================================================================
 
-The software contains GPL-3.0 code. The complete corresponding
-source is available at:
+8.1 To the extent permitted by applicable law, the Licensor is not
+    liable for indirect, incidental, special, punitive or
+    consequential loss, including loss of profit, loss of data,
+    business interruption, equipment damage and third-party claims.
 
-  https://github.com/wioaa/uvr-studio
+8.2 To the extent permitted by applicable law, the Licensor's total
+    liability under this document or in respect of this software does
+    not exceed the amount you actually paid to obtain the software.
+    The software is provided free of charge and that amount is usually
+    zero.
 
-If you received a binary build through another channel, you can
-obtain the source from the same address at no charge. Fees for
-media or distribution services are separate.
+8.3 [IMPORTANT] Sections 8.1 and 8.2 do not apply to:
 
-Source for the other GPL components:
+    (a) liability for personal injury;
+    (b) liability for damage to property caused intentionally or by
+        gross negligence;
+    (c) any other liability that mandatory law prohibits from being
+        limited or excluded.
 
-  PyQt6 (GPL-3.0 edition)  https://riverbankcomputing.com/software/pyqt/download
-  FFmpeg                   https://ffmpeg.org/download.html
-                           (the exact build and configure flags are recorded
-                            in licenses/FFmpeg/NOTICE.txt)
+8.4 The validity of these limitations is determined under Article 497
+    of the Civil Code of the People's Republic of China. If any clause
+    of this document is held invalid or unenforceable, it fails to that
+    extent and the remaining clauses continue to apply.
+
+
+================================================================
+9. SUPPORT AND UPDATES
+================================================================
+
+9.1 The Licensor does not undertake to provide technical support,
+    response times, fix times or any update frequency.
+
+9.2 This project is a personal, spare-time project. Report issues
+    through the repository issue tracker; the Licensor addresses them
+    as capacity allows, which creates no obligation.
+
+9.3 The Licensor is under no obligation to continue developing,
+    maintaining or distributing this software.
+
+
+================================================================
+10. GOVERNING LAW AND DISPUTE RESOLUTION
+================================================================
+
+10.1 The formation, validity, interpretation and performance of this
+     document are governed by the laws of the People's Republic of
+     China.
+
+10.2 Disputes arising from this document shall first be addressed
+     through negotiation; failing that, either party may bring
+     proceedings before a competent People's Court in accordance with
+     law.
+
+10.3 [IMPORTANT] This section does not exclude your right to choose a
+     competent court under the Civil Procedure Law of the People's
+     Republic of China, nor any right you have as a consumer under the
+     Law of the People's Republic of China on the Protection of the
+     Rights and Interests of Consumers.
+
+
+================================================================
+11. CHANGES TO THIS DOCUMENT
+================================================================
+
+11.1 The Licensor may revise this document with new releases. A
+     revision applies only to the new version and does not apply
+     retroactively to copies you already obtained.
+
+11.2 A revision does not alter or reduce rights you have already
+     acquired under GPL-3.0. Your rights in copies you already hold
+     are determined by GPL-3.0 at all times.
+
+11.3 Version numbers and effective dates are recorded below. Earlier
+     versions are available in the project repository.
+
+       EULA version   Effective      Applies to
+       ------------------------------------------------------
+       1.0            2026-11-27     UVR Studio 1.2.1B
+       2.0            2026-11-29     UVR Studio 1.2.1C and later
+
+11.4 If you do not accept a revised document, you may continue to use,
+     copy and distribute the copies you already obtained under
+     GPL-3.0. A revision does not restrict use of copies already
+     obtained.
+
+
+================================================================
+12. GPL-3.0 TEXT AND CORRESPONDING SOURCE
+================================================================
+
+12.1 The full text of GPL-3.0 accompanies this software as
+     LICENSE.txt.
+
+12.2 Complete corresponding source code for this software:
+
+     https://github.com/wioaa/uvr-studio
+
+12.3 Under GPL-3.0 Section 6, if you received the binary form of this
+     software through another channel, you may obtain the
+     corresponding source from the address above at no additional
+     charge.
+
+12.4 Source for other GPL components used by this software:
+
+     PyQt6        https://riverbankcomputing.com/software/pyqt/download
+     Qt 6         https://download.qt.io/
+     FFmpeg 7.1   https://ffmpeg.org/releases/
+                  build configuration: licenses/FFmpeg/NOTICE.txt
 
 
 ================================================================
 13. CONTACT
 ================================================================
 
-Through the project issue tracker:
+Licensor (individual developer): [TO BE CONFIRMED: legal name of the
+individual developer or registered entity]
 
-  https://github.com/wioaa/uvr-studio/issues
+Project repository: https://github.com/wioaa/uvr-studio
+Issue tracker: https://github.com/wioaa/uvr-studio/issues
+
+Address for written notice: [TO BE CONFIRMED: postal or email
+address]
+
+When reporting issues through the repository, do not include audio
+files you have processed or material subject to third-party rights.
+
 
 ================================================================
-END OF AGREEMENT
+14. MISCELLANEOUS
+================================================================
+
+14.1 This document and GPL-3.0 together constitute the complete
+     statement concerning this software. As to the matters this
+     document addresses, it supersedes any earlier oral or written
+     statement inconsistent with it.
+
+14.2 If any clause of this document is held invalid or unenforceable,
+     it fails to that extent and the remaining clauses continue to
+     apply.
+
+14.3 Failure or delay by the Licensor in exercising any right under
+     this document is not a waiver of that right.
+
+14.4 This document is made in Chinese. Any translation is provided for
+     convenience only; where a translation differs from the Chinese
+     text, the Chinese text prevails.
+
+
+================================================================
+END OF DOCUMENT
 ================================================================
