@@ -61,6 +61,8 @@ datas += [
     (str(ROOT / "uvr_gui" / "assets" / "models.json"), "uvr_gui/assets"),
     (str(ROOT / "uvr_gui" / "assets" / "app.ico"), "uvr_gui/assets"),
     (str(ROOT / "uvr_gui" / "assets" / "app.png"), "uvr_gui/assets"),
+    # 启动画面（app.py 里 QSplashScreen 加载）
+    (str(ROOT / "uvr_gui" / "assets" / "splash.png"), "uvr_gui/assets"),
     # ffmpeg：audio-separator 构造时硬检查 PATH，不内置就启动即崩
     (str(ROOT / "bin" / "ffmpeg.exe"), "bin"),
 ]

@@ -135,9 +135,37 @@ def runtime_version() -> str:
     return ""
 
 
+# 体积缓存。算一次要遍历上万个文件，机械盘上是十几秒级的随机寻道，
+# 而它只为了在界面上显示「已装 2895MB」——绝对不该每次启动都重算。
+SIZE_CACHE = app_dir() / "runtime" / "size_cache.json"
+
+
+def _runtime_stamp() -> str:
+    """运行时目录的变更指纹：顶层子项数 + 最新 mtime。
+
+    只看顶层、不递归 —— 递归 stat 正是要省掉的那笔开销。
+    安装/卸载都会增删顶层子目录或刷新其 mtime，指纹必然变化。
+    """
+    try:
+        entries = list(os.scandir(RUNTIME_DIR))
+    except OSError:
+        return "absent"
+    newest = max((e.stat().st_mtime_ns for e in entries), default=0)
+    return f"{len(entries)}:{newest}"
+
+
 def runtime_size_mb() -> float:
     if not RUNTIME_DIR.exists():
         return 0.0
+
+    stamp = _runtime_stamp()
+    try:
+        cached = json.loads(SIZE_CACHE.read_text(encoding="utf-8"))
+        if cached.get("stamp") == stamp:
+            return float(cached["mb"])
+    except Exception:
+        pass
+
     total = 0
     for root, _dirs, files in os.walk(RUNTIME_DIR):
         for f in files:
@@ -145,7 +173,16 @@ def runtime_size_mb() -> float:
                 total += os.path.getsize(os.path.join(root, f))
             except OSError:
                 pass
-    return total / 1048576
+    mb = total / 1048576
+
+    try:
+        SIZE_CACHE.parent.mkdir(parents=True, exist_ok=True)
+        SIZE_CACHE.write_text(
+            json.dumps({"stamp": stamp, "mb": mb}), encoding="utf-8"
+        )
+    except Exception:
+        pass
+    return mb
 
 
 def active_backend() -> str:

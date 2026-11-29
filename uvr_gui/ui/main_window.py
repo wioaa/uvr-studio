@@ -92,6 +92,12 @@ class ModelRefreshWorker(QObject):
 
 
 class DeviceProbeWorker(QObject):
+    """精确设备探测：会 import torch，**只在用户主动要求时**才用。
+
+    这个导入在机械盘冷启动时要 10 秒以上，还顺带把内存抬到 2GB。
+    启动路径上绝不能用它 —— 见 `_probe_device_async` 的说明。
+    """
+
     finished = pyqtSignal(str)
 
     @pyqtSlot()
@@ -156,6 +162,9 @@ class MainWindow(QMainWindow):
         self._result = None
         self._busy = False
         self._applying_preset = False
+        self._refreshing = False
+        self._refresh_thread: QThread | None = None
+        self._refresh_worker: ModelRefreshWorker | None = None
 
         # 有些架构（尤其 Roformer）一段推理就要几十秒，中间没有任何进度回调，
         # 光看进度条会以为卡死。用这个计时器在“静默”时把进度条切成滚动、显示已用时。
@@ -179,8 +188,13 @@ class MainWindow(QMainWindow):
         # 开局就落到默认组合（人声+伴奏 · 均衡），省得用户对着两行空转；
         # 不展开参数面板，默认值不需要占用右栏高度
         self._on_preset_changed(expand_params=False)
-        self._refresh_models_async()
         self._probe_device_async()
+
+        # 这里**故意不联网刷新模型清单**。
+        # refresh_models() 要构造 audio-separator 的 Separator，连带 import torch /
+        # scipy / librosa —— 实测 4 秒起步，机械盘冷启动时几十秒，期间狂读 800MB 目录、
+        # 长时间占着 GIL，窗口虽然已经画出来了，但点哪儿都卡。
+        # 内置快照（169 个模型）与本地缓存足够开局用，刷新交给「↻」按钮手动触发。
 
         if not self._models:
             self._log("WARN", "没有找到模型清单，请检查网络或重启程序")
@@ -325,11 +339,24 @@ class MainWindow(QMainWindow):
 
         # 模型列表可折叠：分轨栏已经替你定好模型了，
         # 这里变成「想自己换一个」时才展开的进阶入口。
+        model_row = QHBoxLayout()
+        model_row.setSpacing(6)
         self.model_toggle = QPushButton("分离模型   ▾")
         self.model_toggle.setObjectName("Ghost")
         self.model_toggle.setCheckable(True)
         self.model_toggle.clicked.connect(self._toggle_models)
-        layout.addWidget(self.model_toggle)
+        model_row.addWidget(self.model_toggle, 1)
+
+        # 清单刷新改成手动：上次自动刷的代价是启动后几十秒抢 GIL，
+        # 界面能点但一直在卡。要新模型就点这里，代价明确、可预期。
+        self.refresh_btn = QPushButton("↻")
+        self.refresh_btn.setObjectName("Tiny")
+        self.refresh_btn.setFixedWidth(32)
+        self.refresh_btn.setToolTip("联网刷新模型清单（要导入推理库，约十几秒）")
+        self.refresh_btn.clicked.connect(self._refresh_models_async)
+        model_row.addWidget(self.refresh_btn)
+
+        layout.addLayout(model_row)
 
         self.model_box = QWidget()
         model_layout = QVBoxLayout(self.model_box)
@@ -559,6 +586,15 @@ class MainWindow(QMainWindow):
         self._set_ready(bool(self._active_path) and bool(models) and not self._busy)
 
     def _refresh_models_async(self) -> None:
+        """手动刷新模型清单。只在用户点「↻」时调用，启动路径不再自动跑。"""
+        if getattr(self, "_refreshing", False):
+            return
+        self._refreshing = True
+        if hasattr(self, "refresh_btn"):
+            self.refresh_btn.setEnabled(False)
+            self.refresh_btn.setText("…")
+        self._log("INFO", "正在联网刷新模型清单（首次要导入推理库，约十几秒）")
+
         self._refresh_thread = QThread()
         self._refresh_worker = ModelRefreshWorker()  # 必须存住，否则会被 GC 掉
         worker = self._refresh_worker
@@ -566,11 +602,31 @@ class MainWindow(QMainWindow):
         self._refresh_thread.started.connect(worker.run)
         worker.finished.connect(self._on_models_refreshed)
         worker.finished.connect(self._refresh_thread.quit)
+        self._refresh_thread.finished.connect(self._on_refresh_done)
         self._refresh_thread.start()
+
+    def _on_refresh_done(self) -> None:
+        """线程真正退出后再清引用。
+
+        在 worker.finished 里直接 `self._refresh_thread = None` 会抛
+        "QThread: Destroyed while thread is still running"，Qt 直接 abort 进程，
+        表现为「点一下刷新，程序没了」。必须等 finished 信号。
+        """
+        self._refreshing = False
+        if hasattr(self, "refresh_btn"):
+            self.refresh_btn.setEnabled(True)
+            self.refresh_btn.setText("↻")
+        thread = getattr(self, "_refresh_thread", None)
+        self._refresh_thread = None
+        self._refresh_worker = None
+        if thread is not None:
+            thread.deleteLater()
 
     def _on_models_refreshed(self, models: list[ModelInfo]) -> None:
         if not models:
+            self._log("WARN", "清单刷新没拿到数据，继续用本地缓存")
             return
+        self._log("INFO", f"模型清单已更新：{len(models)} 个")
         current = {m.filename for m in self._selected}
         self._models = models
         # 重建 picker，尽量保留原来的选择
@@ -599,22 +655,21 @@ class MainWindow(QMainWindow):
                 item.setSelected(True)
 
     def _probe_device_async(self) -> None:
-        # 先给个秒级的结果：CUDA 版 torch 导入要十几秒，这段时间不能一直写「检测中」
+        """更新设备名，**不导入 torch**。
+
+        以前这里起线程 `import torch` 再读 cuda.is_available()。代价是：冷启动
+        6~10 秒（机械盘读 torch_cpu.dll 298MB 加几百个 .pyd）、内存顶到 2GB，
+        而且这段时间窗口刚出来，用户第一下点击正好撞在导入上 —— 就是「点了两下
+        感觉卡」的直接来源。
+        `quick_backend_text()` 靠 nvidia-smi + runtime 目录判断，结论和 torch
+        一致，耗时毫秒级。真要看推理时的设备，分离日志里会打。
+        """
         try:
             from ..core import gpu as gpu_mod
 
-            self.device_label.setText(gpu_mod.quick_backend_text())
+            self._on_device(gpu_mod.quick_backend_text())
         except Exception:
-            pass
-
-        self._dev_thread = QThread()
-        self._dev_worker = DeviceProbeWorker()  # 必须存住，否则会被 GC 掉
-        worker = self._dev_worker
-        worker.moveToThread(self._dev_thread)
-        self._dev_thread.started.connect(worker.run)
-        worker.finished.connect(self._on_device)
-        worker.finished.connect(self._dev_thread.quit)
-        self._dev_thread.start()
+            self._on_device("CPU")
 
     def _on_device(self, text: str) -> None:
         self.device_label.setText(text)

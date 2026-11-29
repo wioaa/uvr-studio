@@ -34,6 +34,10 @@ APP_NAME = "UVR Studio"
 # 把 models / runtime 这些用户资产一起带走（2.9GB 的 CUDA 运行时删一次要重装一次）。
 STAGE = ROOT / ".build_dist"
 
+# 打包完自动同步一份到这里，日常从这儿双击。默认开，`--no-deploy` 可跳过。
+# 这台的 F: 是机械盘，程序装这儿正好也是「冷启动慢」的复现场景。
+DEPLOY = Path("F:/UVR Studio")
+
 # 打包时不能碰的目录：都是运行时才产生、且重新获取成本很高的东西
 USER_DATA = ("models", "outputs", "runtime", "logs", ".cache")
 
@@ -76,29 +80,80 @@ def _drop(path: Path) -> bool:
     return False
 
 
-def sync_to_dist(stage_app: Path) -> Path:
-    """把暂存目录里的生成物搬进 dist，用户数据一个不碰。
+def _copy_file(src: Path, dst: Path) -> str:
+    """搬一个文件，返回 'skip' / 'move' / 'copy'。"""
+    if dst.exists():
+        try:
+            if dst.stat().st_size == src.stat().st_size:
+                # PyInstaller 每次打包都会刷新 mtime，但 _internal 里绝大多数
+                # .pyd/.dll 内容没变。按体积判定可以跳过九成的写入 ——
+                # 目标在机械盘上时，这一步能把同步从分钟级压到十几秒。
+                return "skip"
+        except OSError:
+            pass
+        _drop(dst)
+    try:
+        src.rename(dst)  # 同盘：秒级
+        return "move"
+    except OSError:
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
+        return "copy"
 
-    同盘 rename 是秒级的，比 copytree 900MB 快一个数量级；
-    跨盘或权限问题才退回复制。
+
+def _merge_tree(src_dir: Path, dst_dir: Path, stats: dict[str, int]) -> None:
+    """把 src_dir 合并进 dst_dir：补齐新文件、覆盖变化文件、删掉多余残留。"""
+    dst_dir.mkdir(parents=True, exist_ok=True)
+    names = set()
+    for child in src_dir.iterdir():
+        names.add(child.name)
+        dest = dst_dir / child.name
+        if child.is_dir():
+            _merge_tree(child, dest, stats)
+        else:
+            stats[_copy_file(child, dest)] += 1
+
+    # 删掉目标里有、来源里没有的（旧版本残留的 .pyd 可能让 import 拿到错版本）
+    for stale in dst_dir.iterdir():
+        if stale.name in names:
+            continue
+        if stale.is_dir():
+            if _drop(stale):
+                stats["pruned"] += 1
+        elif _drop(stale):
+            stats["pruned"] += 1
+
+
+def sync_into(stage_app: Path, target: Path) -> Path:
+    """把暂存目录里的生成物搬进 target，用户数据一个不碰。
+
+    target 与暂存目录同盘时走 rename（秒级）；跨盘退化成增量复制 ——
+    只写体积变化的文件，不整包重写。exe 体积每次都会变，所以必定更新。
     """
-    target = DIST / APP_NAME
+    stats = {"skip": 0, "move": 0, "copy": 0, "pruned": 0}
     target.mkdir(parents=True, exist_ok=True)
 
     for child in sorted(stage_app.iterdir()):
         if child.name in USER_DATA:
             continue
         dest = target / child.name
-        if not _drop(dest):
-            raise OSError(f"无法腾出 {dest}")
-        try:
-            child.rename(dest)
-        except OSError:
-            if child.is_dir():
-                shutil.copytree(child, dest)
-            else:
-                shutil.copy2(child, dest)
+        if child.is_dir():
+            _merge_tree(child, dest, stats)
+        else:
+            _copy_file(child, dest)
+
+    if stats["move"] or stats["copy"] or stats["pruned"]:
+        print(
+            f"      {target}：写入 {stats['move'] + stats['copy']} 项"
+            f"（复用 {stats['skip']}，清理 {stats['pruned']}）"
+        )
+    else:
+        print(f"      {target}：已是最新（复用 {stats['skip']} 项）")
     return target
+
+
+def sync_to_dist(stage_app: Path) -> Path:
+    return sync_into(stage_app, DIST / APP_NAME)
 
 
 def make_zip(target_app: Path) -> Path:
@@ -180,10 +235,21 @@ def ensure_icon() -> Path:
 
 
 def main() -> int:
+    # 输出被管道接走时（`| tail`、日志重定向）Python 会切成块缓冲，
+    # 于是整包那几分钟里一个字都不显示 —— 看起来就是卡死。
+    # 显式改成行缓冲，进度才能实时看到。
+    try:
+        sys.stdout.reconfigure(line_buffering=True)
+        sys.stderr.reconfigure(line_buffering=True)
+    except Exception:
+        pass
+
     ap = argparse.ArgumentParser()
     ap.add_argument("--keep", action="store_true", help="保留上次的 build / dist（默认清掉）")
     ap.add_argument("--zip", action="store_true", help="打包后压缩成 zip")
     ap.add_argument("--no-verify", action="store_true", help="跳过打包后的自检")
+    ap.add_argument("--no-deploy", action="store_true", help=f"不同步到 {DEPLOY}")
+    ap.add_argument("--deploy-to", default=None, help="改同步目标目录（默认 F 盘）")
     args = ap.parse_args()
 
     try:
@@ -229,28 +295,71 @@ def main() -> int:
         print(f"\n同步后没找到 {exe}")
         return 1
 
+    # 同步到部署目录（默认 F 盘）。放在自检之前：自检要启动 exe，
+    # 而启动一个全新 exe 是整条流程里最慢的一步（杀软首扫），
+    # 只跑一次就够了 —— 而且应该跑在用户真正双击的那份上。
     ok = True
-    if not args.no_verify:
-        print("[4/5] 自检…")
-        ok = verify(exe)
-        print("      " + ("通过" if ok else "失败 —— 见上面失败的检查项"))
+    final_exe = exe
+    deploy_dir = Path(args.deploy_to) if args.deploy_to else DEPLOY
+    if not args.no_deploy:
+        print(f"\n[4/5] 同步到 {deploy_dir} …", flush=True)
+        if not deploy_dir.drive:
+            print("      跳过：目标不是绝对路径")
+        elif not Path(deploy_dir.drive + "\\").exists():
+            print(f"      跳过：{deploy_dir.drive} 不存在（盘没插？）")
+        else:
+            try:
+                # 从 dist 出发而不是 stage：stage 里的文件已经在上面 rename 走了
+                deployed = sync_into(out_dir, deploy_dir)
+                final_exe = deployed / f"{APP_NAME}.exe"
+                print(f"      完成：{final_exe}")
+            except Exception as exc:
+                ok = False
+                print(f"      同步失败：{exc.__class__.__name__}: {exc}")
+                print("      提示：程序可能正在运行，关掉后重跑，或加 --no-deploy")
     else:
-        print("[4/5] 跳过自检")
+        print("[4/5] 跳过同步（--no-deploy）")
+
+    if not args.no_verify:
+        print(f"\n[5/5] 自检（{final_exe.parent.name}）…", flush=True)
+        t_verify = time.time()
+        ok = verify(final_exe) and ok
+        verify_secs = time.time() - t_verify
+        print("      " + ("通过" if ok else "失败 —— 见上面失败的检查项"))
+        # 正常 40~90 秒。明显超出说明有杀软在压这个新 exe：
+        # 进程 CPU 为 0、一行代码都没跑，纯粹等放行。不去动杀软的话，
+        # 用户每次双击也要吃下同样的等待 —— 这里直接点明。
+        if verify_secs > 150:
+            print()
+            print(f"      注意：这次自检用了 {verify_secs:.0f} 秒，明显偏慢。")
+            print("      大概率是杀软把新生成的 exe 压在首次运行扫描里。")
+            print(f"      把 {final_exe.parent} 加进杀软白名单（Kaspersky：")
+            print("      设置 → 安全设置 → 威胁与排除 → 管理排除项），")
+            print("      之后双击启动会从几十秒降到 2 秒左右。")
+    else:
+        print("\n[5/5] 跳过自检")
 
     size = dir_size(out_dir)
-    print(f"\n[5/5] 完成，用时 {time.time() - t0:.0f} 秒")
-    print(f"      产物：{exe}")
+    print(f"\n完成，用时 {time.time() - t0:.0f} 秒")
+    print(f"      产物：{final_exe}")
     print(f"      体积：{human(size)}")
 
     if args.zip:
-        print("\n压缩中（900MB 左右，要几分钟）…")
+        print("\n压缩中（900MB 左右，要几分钟）…", flush=True)
         make_zip(out_dir)
 
     return 0 if ok else 2
 
 
-def verify(exe: Path) -> bool:
-    """跑一次内置自检，直接看结果报告，而不是猜进程状态。"""
+def verify(exe: Path, timeout: float = 300.0) -> bool:
+    """跑一次内置自检，直接看结果报告，而不是猜进程状态。
+
+    这里**不能**用 `sp.run(capture_output=True)` 干等：自检本身要导入 torch 与
+    分离引擎，正常也要 40~90 秒；如果 exe 是刚打出来的新文件（未签名、57MB），
+    杀软还要先做一次「首次运行扫描」，期间进程 CPU 为 0、一行代码都没执行。
+    干等的话界面完全没动静，看起来就是卡死。
+    所以改成轮询 + 每 5 秒打一个点，慢也慢得看得见。
+    """
     import subprocess as sp
 
     report = exe.parent / "logs" / "selftest.txt"
@@ -259,12 +368,28 @@ def verify(exe: Path) -> bool:
     except OSError:
         pass
 
-    try:
-        sp.run([str(exe), "--selftest"], cwd=str(exe.parent),
-               capture_output=True, timeout=180)
-    except sp.TimeoutExpired:
-        print("      自检超时（180 秒）")
-        return False
+    print("      启动自检（要导入 torch 与分离引擎，通常 40~90 秒）", flush=True)
+    t0 = time.time()
+    proc = sp.Popen(
+        [str(exe), "--selftest"],
+        cwd=str(exe.parent),
+        stdout=sp.DEVNULL,
+        stderr=sp.DEVNULL,
+    )
+    last_tick = 0.0
+    while proc.poll() is None:
+        elapsed = time.time() - t0
+        if elapsed > timeout:
+            proc.kill()
+            print(f"\n      自检超时（{timeout:.0f} 秒），进程已结束", flush=True)
+            print("      多半是杀软把新 exe 拦住了。把程序目录加进杀软白名单后重试，", flush=True)
+            print("      或加 --no-verify 跳过自检先拿到产物。", flush=True)
+            return False
+        if elapsed - last_tick >= 5:
+            last_tick = elapsed
+            print(f"        …已等 {elapsed:.0f}s", flush=True)
+        time.sleep(0.25)
+    print(f"      进程退出，耗时 {time.time() - t0:.0f}s", flush=True)
 
     if not report.exists():
         print("      自检没有产出报告，程序可能启动就崩了")

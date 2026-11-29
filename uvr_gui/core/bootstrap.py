@@ -134,11 +134,13 @@ def prepare_runtime() -> dict:
     ffmpeg = ensure_ffmpeg()
     _harden_pydub(ffmpeg)
     icon = ASSETS_DIR / ("app.ico" if os.name == "nt" else "app.png")
+    splash = ASSETS_DIR / "splash.png"
     return {
         "project_root": str(app_dir()),
         "frozen": FROZEN,
         "ffmpeg": ffmpeg,
         "icon": str(icon) if icon.exists() else None,
+        "splash": str(splash) if splash.exists() else None,
     }
 
 
