@@ -80,15 +80,22 @@ def _drop(path: Path) -> bool:
     return False
 
 
-def _copy_file(src: Path, dst: Path) -> str:
-    """搬一个文件，返回 'skip' / 'move' / 'copy'。"""
+def _copy_file(src: Path, dst: Path, strict: bool = False) -> str:
+    """搬一个文件，返回 'skip' / 'move' / 'copy'。
+
+    strict=True 用于顶层文件（exe / README）：**必须比 mtime**。
+    只按体积判断会漏掉「改了代码但压缩后体积恰好不变」的情况，
+    结果是部署目录留着上一版 exe —— 这个项目已经因为「跑的是旧二进制」
+    排查过两次，不能再让打包脚本自己制造这种问题。
+    """
     if dst.exists():
         try:
             if dst.stat().st_size == src.stat().st_size:
                 # PyInstaller 每次打包都会刷新 mtime，但 _internal 里绝大多数
-                # .pyd/.dll 内容没变。按体积判定可以跳过九成的写入 ——
-                # 目标在机械盘上时，这一步能把同步从分钟级压到十几秒。
-                return "skip"
+                # .pyd/.dll 内容没变。内部文件按体积跳过，能把同步从
+                # 分钟级压到十几秒；顶层文件另算。
+                if not strict or src.stat().st_mtime <= dst.stat().st_mtime:
+                    return "skip"
         except OSError:
             pass
         _drop(dst)
@@ -128,7 +135,8 @@ def sync_into(stage_app: Path, target: Path) -> Path:
     """把暂存目录里的生成物搬进 target，用户数据一个不碰。
 
     target 与暂存目录同盘时走 rename（秒级）；跨盘退化成增量复制 ——
-    只写体积变化的文件，不整包重写。exe 体积每次都会变，所以必定更新。
+    只写体积变化的文件，不整包重写。顶层文件（exe / README）额外比 mtime，
+    源码改动后即使体积没变也一定会覆盖。
     """
     stats = {"skip": 0, "move": 0, "copy": 0, "pruned": 0}
     target.mkdir(parents=True, exist_ok=True)
@@ -140,7 +148,9 @@ def sync_into(stage_app: Path, target: Path) -> Path:
         if child.is_dir():
             _merge_tree(child, dest, stats)
         else:
-            _copy_file(child, dest)
+            # 顶层是 exe / README，必须比 mtime（见 _copy_file 的说明）；
+            # 返回值也不能丢，否则「写入了 exe」会被报成「已是最新」。
+            stats[_copy_file(child, dest, strict=True)] += 1
 
     if stats["move"] or stats["copy"] or stats["pruned"]:
         print(

@@ -198,12 +198,18 @@ CUDA 版 PyTorch 光 wheel 就 2GB，所以没打进安装包，做成按需下�
 
 ```bash
 pip install pyinstaller
-python tools/build.py              # 产物在 dist/UVR Studio/
+python tools/build.py              # 产物在 dist/UVR Studio/，并同步一份到 F:\UVR Studio
+python tools/build.py --no-deploy  # 只出 dist，不同步
+python tools/build.py --deploy-to "D:\Apps\UVR Studio"   # 换个同步目标
 python tools/build.py --zip        # 额外压成 zip（不含用户数据）
 
 python tools/build_installer.py    # 打安装包（需 Inno Setup 6，产物在 dist/installer/）
 python tools/build_installer.py --fast   # 换 lzma2/normal，编译快一半
 ```
+
+同步是增量的：目标里体积没变的文件直接跳过，只写变化的，并清理旧版残留，
+`models` / `outputs` / `runtime` / `logs` / `.cache` 五个用户目录一个不碰。
+所以重打包到机械盘也只是几秒到几十秒的事。
 
 产物是 **onedir** 而非 onefile：光 torch 就 371MB，onefile 每次启动都要解压整包。
 `tools/build.py` 会先打到 `.build_dist/` 再同步进 `dist/`，因为 PyInstaller 的 COLLECT 阶段
@@ -222,6 +228,24 @@ python tools/build_installer.py --fast   # 换 lzma2/normal，编译快一半
 `copy_metadata("audio-separator")` 不能漏，否则建 `Separator` 时 `metadata.distribution` 返回 None。
 
 完整的发版清单（版本号、安装包、许可证、Release 上传）见 [docs/RELEASE.md](docs/RELEASE.md)。
+
+## 启动速度
+
+启动路径上不导入 torch，也不在开窗时联网刷新模型清单 —— 这两件事都不参与「把窗口画出来」，
+却各要几秒到几十秒，期间界面能看但点哪儿都卡。设备名靠 `nvidia-smi` 判断，
+模型清单用手动的 `↻` 刷新，内置快照够开局用。实测（打包版，机械盘）窗口出现 **1.8 秒**。
+
+启动耗时会追加到程序目录的 `logs/boot.log`：
+
+```
+2026-11-29 22:54:12  打包版  窗口可见 2.77s  Python 侧 2.30s
+```
+
+两个数字的**差值**是 Python 开始执行之前的耗时。如果它很大（十几秒、几十秒），
+而程序本身没变慢，那基本可以确定是杀毒软件在按「首次运行」扫描这个新的、未签名的 exe：
+现象是进程已创建但 CPU 为 0、内存只有几 MB、一行代码都没执行。把程序目录加进杀软白名单
+即可（Kaspersky：设置 → 安全设置 → 威胁与排除 → 管理排除项）。同一份 exe 被放行之后，
+再次启动就是上面那个 1.8 秒。
 
 ## 已知限制
 
@@ -258,12 +282,19 @@ uvr_gui/
     ├── input_panel.py     # 拖拽区
     ├── player.py          # 试听播放器
     └── theme.py           # 配色与 QSS
+
+tools/
+├── build.py               # 打包 + 同步部署目录
+├── build_installer.py     # 打 Inno Setup 安装包
+├── publish_release.py     # 建 tag 并上传 Release 产物
+├── make_splash.py         # 生成启动画面（assets/splash.png）
+└── collect_licenses.py    # 收集第三方许可证
 ```
 
 测试只有一个入口：
 
 ```bash
-python tools/testflow.py     # 49 个用例，约 2 秒
+python tools/testflow.py     # 51 个用例，约 3 秒
 ```
 
 只读 `summary` 一行和 `failures[].next`。三种结论：`PASS` / `FAIL` / `INVALID`（跑的过程中
