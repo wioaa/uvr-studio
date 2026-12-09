@@ -178,6 +178,8 @@ class MainWindow(QMainWindow):
         self.player = Player(self)
         self.player.position_changed.connect(self._on_position)
         self.player.state_changed.connect(self._on_play_state)
+        self.player.loading_changed.connect(self._on_loading)
+        self.player.load_failed.connect(self._on_load_failed)
 
         self._build_ui()
         self._bind_shortcuts()
@@ -795,7 +797,7 @@ class MainWindow(QMainWindow):
             self.player.pause()
             return
         if self.player.source != path:
-            if not self.player.load(path):
+            if not self.player.load_async(path):
                 self._log("ERROR", f"无法播放 {Path(path).name}")
                 return
             self._active_path = path
@@ -805,7 +807,7 @@ class MainWindow(QMainWindow):
 
     def _seek_card(self, card: StemCard, seconds: float) -> None:
         if self.player.source != card.path:
-            if not self.player.load(card.path):
+            if not self.player.load_async(card.path):
                 return
             self._active_path = card.path
         self.player.seek(seconds)
@@ -820,9 +822,19 @@ class MainWindow(QMainWindow):
         if not self._active_path:
             return
         if self.player.source != self._active_path:
-            if not self.player.load(self._active_path):
+            if not self.player.load_async(self._active_path):
                 return
         self.player.toggle()
+
+    def _on_loading(self, loading: bool) -> None:
+        if loading:
+            self.status.setText("读取音频…")
+        elif self.status.text() == "读取音频…":
+            self.status.setText("")
+
+    def _on_load_failed(self, message: str) -> None:
+        self.status.setText("")
+        self._log("ERROR", f"无法播放：{message}")
 
     def _on_position(self, seconds: float) -> None:
         for card in self._cards:

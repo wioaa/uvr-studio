@@ -655,3 +655,83 @@ def test_harden_pydub_pins_absolute_converter():
         assert AudioSegment.converter == r"C:\tools\ffmpeg.exe"
     finally:
         AudioSegment.converter = original
+
+# --------------------------------------------------------------------------- #
+# 播放路径：能直读就不该起 ffmpeg（每次点播放都弹控制台窗口的来源）
+# --------------------------------------------------------------------------- #
+def _write_test_wav(path, seconds: float = 2.0, sr: int = 44100) -> np.ndarray:
+    import soundfile as sf
+
+    t = np.arange(int(seconds * sr)) / sr
+    mono = (0.5 * np.sin(2 * np.pi * 440.0 * t)).astype(np.float32)
+    data = np.stack([mono, mono * 0.5], axis=1)
+    sf.write(str(path), data, sr, subtype="PCM_16")
+    return data
+
+
+def test_decode_and_probe_prefer_libsndfile(tmp_path, monkeypatch):
+    """wav 解码/探测必须走 libsndfile；一旦起 ffmpeg 就说明快路径失效了。"""
+    from uvr_gui.core import audio as audio_mod
+
+    p = tmp_path / "tone.wav"
+    _write_test_wav(p)
+
+    def boom() -> str:
+        raise AssertionError("wav 不该起 ffmpeg 进程")
+
+    monkeypatch.setattr(audio_mod, "_ffmpeg", boom)
+
+    data, sr = audio_mod.decode(p)
+    assert sr == 44100
+    assert data.shape == (88200, 2)
+    assert abs(float(np.max(np.abs(data))) - 0.5) < 0.01
+
+    duration, psr, channels = audio_mod.probe_media(p)
+    assert duration == pytest.approx(2.0, abs=0.01)
+    assert psr == 44100 and channels == 2
+
+
+def test_decode_mono_requests_downmix_and_resample_fall_back(tmp_path, monkeypatch):
+    from uvr_gui.core import audio as audio_mod
+
+    p = tmp_path / "tone.wav"
+    _write_test_wav(p)
+
+    mono, sr = audio_mod.decode(p, mono=True)
+    assert mono.shape == (88200, 1) and sr == 44100
+    assert abs(float(np.max(np.abs(mono))) - 0.375) < 0.01  # 两声道均值
+
+
+def test_load_info_streams_peaks_without_ffmpeg(tmp_path, monkeypatch):
+    """波形包络也要走流式 libsndfile：不整读文件、不起进程。"""
+    from uvr_gui.core import audio as audio_mod
+
+    p = tmp_path / "tone.wav"
+    _write_test_wav(p, seconds=3.0)
+
+    def boom() -> str:
+        raise AssertionError("wav 波形不该起 ffmpeg 进程")
+
+    monkeypatch.setattr(audio_mod, "_ffmpeg", boom)
+
+    info = audio_mod.load_info(p, buckets=300)
+    assert info.peaks is not None and info.rms is not None
+    assert info.duration == pytest.approx(3.0, abs=0.01)
+    assert info.peaks.shape == (300, 2), "桶数应该正好是一个都不少"
+    assert np.all(info.peaks[:, 0] <= info.peaks[:, 1])
+    # 波形必须真的画出振幅，不能是一条全零的线
+    assert float(np.max(np.abs(info.peaks))) > 0.3
+    assert float(np.max(info.rms)) > 0.1
+
+
+def test_load_info_bucket_count_never_exceeds_request(tmp_path):
+    """桶宽取 ceil，桶数只会 <= buckets（多一桶会让波形末端错位）。"""
+    from uvr_gui.core import audio as audio_mod
+
+    p = tmp_path / "short.wav"
+    _write_test_wav(p, seconds=1.0, sr=8000)
+    for buckets in (1, 7, 100, 1400):
+        info = audio_mod.load_info(p, buckets=buckets)
+        assert info.peaks is not None
+        assert info.peaks.shape[0] <= buckets
+
