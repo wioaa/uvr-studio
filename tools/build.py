@@ -166,6 +166,25 @@ def sync_to_dist(stage_app: Path) -> Path:
     return sync_into(stage_app, DIST / APP_NAME)
 
 
+def bundle_licenses(app_dir: Path) -> None:
+    """把 GPL-3.0 全文与第三方许可证放进分发目录。
+
+    zip 是「解压即用」的分发形态，同样受 GPL 第 4–6 条的约束：随二进制分发的
+    许可文本不能只存在于安装包里。安装包由 uvr_studio.iss 负责，这里补上
+    dist 目录（zip 的源目录）。
+    """
+    src = ROOT / "LICENSE"
+    if src.exists():
+        shutil.copy2(src, app_dir / "LICENSE.txt")
+    lic_dir = ROOT / "installer" / "licenses"
+    if lic_dir.is_dir():
+        dst = app_dir / "licenses"
+        if dst.exists():
+            _drop(dst)
+        shutil.copytree(lic_dir, dst)
+
+
+
 def make_zip(target_app: Path) -> Path:
     """压成 zip，跳过 models / outputs / runtime 等运行时目录。
 
@@ -174,9 +193,14 @@ def make_zip(target_app: Path) -> Path:
     """
     import zipfile
 
-    from uvr_gui import __version__
+    # 不 import uvr_gui：脚本以 `python tools/build.py` 运行时 sys.path[0] 是
+    # tools/，包不在路径上（之前这里直接 ModuleNotFoundError，打完成品才炸）。
+    import re
 
-    archive = DIST / f"UVR-Studio-{__version__}.zip"
+    text = (ROOT / "uvr_gui" / "__init__.py").read_text(encoding="utf-8")
+    version = re.search(r'__version__\s*=\s*"([^"]+)"', text).group(1)
+
+    archive = DIST / f"UVR-Studio-{version}.zip"
     for stale in DIST.glob("UVR*Studio*.zip"):
         if stale != archive:
             _drop(stale)
@@ -300,6 +324,7 @@ def main() -> int:
         shutil.copy2(readme, stage_app / "README.md")
 
     out_dir = sync_to_dist(stage_app)
+    bundle_licenses(out_dir)
     exe = out_dir / f"{APP_NAME}.exe"
     if not exe.exists():
         print(f"\n同步后没找到 {exe}")

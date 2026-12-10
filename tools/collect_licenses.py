@@ -196,6 +196,11 @@ def main() -> int:
         dest_dir = OUT / name
         dest_dir.mkdir(parents=True, exist_ok=True)
         (dest_dir / "NOTICE.txt").write_text(text, encoding="utf-8")
+        # libsndfile 的 LGPL 全文在 _soundfile_data 里，单独拷进它自己的目录，
+        # 否则 NOTICE 里那句「全文见同目录的 COPYING」指向一个不存在的文件。
+        if name == "libsndfile":
+            for src in _sndfile_copying():
+                shutil.copy2(src, dest_dir / src.name)
         rows.append(f"| {name} | 见 NOTICE | `{name}/NOTICE.txt` |")
 
     # 项目自身的 GPL-3.0 全文放最外层，安装后是 {app}\licenses\GPL-3.0.txt

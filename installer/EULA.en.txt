@@ -4,8 +4,7 @@
 EULA version 2.0 - Effective 29 November 2026
 Applies to: UVR Studio 1.2.1C and later versions
 
-Licensor: [TO BE CONFIRMED: legal name of the individual developer
-or registered entity]
+Licensor: wioaa (individual developer, GitHub account wioaa)
 Project repository: https://github.com/wioaa/uvr-studio
 Contact: see Section 13
 
