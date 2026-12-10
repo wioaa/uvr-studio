@@ -8,3 +8,6 @@
 *.bat text eol=crlf
 *.png binary
 *.ico binary
+
+# 许可证文本保持 LF，避免 GitHub 许可证识别退化
+LICENSE text eol=lf

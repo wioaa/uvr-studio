@@ -291,4 +291,5 @@ python tools/testflow.py     # 51 个用例，约 3 秒
 - [Demucs](https://github.com/facebookresearch/demucs) / [MDX-Net](https://github.com/kuai6/MDX-Net) / [BS-Roformer](https://github.com/viperx-ai) —— 各架构原作者
 - [hf-mirror.com](https://hf-mirror.com)、ghproxy 等镜像服务 —— 让国内下载变成可能
 
-代码以 [GNU General Public License v3.0](LICENSE) 发布。模型权重不随仓库或安装包分发，各自遵循原作者的许可。
+代码以 [GNU General Public License v3.0](LICENSE) 发布，使用 `GPL-3.0-or-later`。
+Copyright (C) 2026 wioaa。模型权重不随仓库或安装包分发，各自遵循原作者的许可。
