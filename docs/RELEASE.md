@@ -31,6 +31,10 @@ python tools/build.py --zip
 - `dist/UVR Studio/` —— onedir，约 900MB（exe + `_internal`）
 - `dist/UVR-Studio-<版本>.zip` —— 约 325MB，不含 models / outputs / runtime / logs / .cache
 
+zip 与安装包一样要能独立满足 GPL-3.0 的随附义务，所以 `build.py` 会把
+`LICENSE.txt` 和 `licenses/` 一并放进 `dist/UVR Studio/`（`tools/collect_licenses.py`
+先把第三方文本收进 `installer/licenses/`）。缺这两样就别发。
+
 文件名带版本号、**不含空格**：GitHub Release 会把产物名里的空格自动换成点
 （`UVR Studio.zip` → `UVR.Studio.zip`），README 里写的名字就对不上了。
 上传时如果脚本自己拼名字，也要照这个规则来；传错了只能删掉重传，改名不算数。
